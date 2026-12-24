@@ -2,7 +2,7 @@
    Çoktan seçmeli: {q, c:kod, a:[DOĞRU, yanlış, yanlış, yanlış], e:açıklama}   (şıklar oyunda karışır)
    Hata avı:       {t:"bug", q, c:kod, n:hatalı satır (0'dan başlar), e}
    Yağmur:         {t:"sort", q, b:[kovalar], i:[[metin, kova no], ...], e}
-   Sıralama:       {t:"order", q, s:[doğru sırayla adımlar], e}
+   Sıralama:       {t:"order", q, s:[doğru sırayla adımlar], e}   (kod:1 eklersen kod gibi görünür)
    Yeni soruyu her odanın SONUNA ekle; ilerleme kaydı sıra numarasına bağlı. */
 const ODALAR = [
 { k:"temel", ad:"Java temelleri", boss:"Null Nuri", laf:"Ben yokum. Ama bana dokunursan patlarsın.", son:"NullPointerException... beni yakaladın.", renk:"#e07a4b", soru:[
@@ -85,7 +85,9 @@ class Kedi extends Hayvan {
     void ye() {}
 }`,n:3,e:"Override ederken erişim daraltılamaz. public metot, alt sınıfta da public olmalı."},
 {t:"sort",q:"Özellik kime ait?",b:["Sadece interface","Sadece abstract class","İkisi de"],i:[["Çoklu uygulanabilir",0],["Constructor'ı var",1],["Soyut metot içerir",2],["Instance alan tutar",1],["Alanları hep public static final",0],["new ile üretilemez",2],["Gövdeli metodu olabilir",2],["implements ile kullanılır",0],["protected metodu olabilir",1]],e:"Java 8'den beri interface'te default ve static, 9'dan beri private metot da olabilir. Temel fark: state, constructor ve çoklu uygulama."},
-{t:"order",q:"SOLID'i harf sırasıyla diz",s:["Tek sorumluluk (Single Responsibility)","Genişlemeye açık, değişime kapalı (Open/Closed)","Alt tip üst tipin yerine geçer (Liskov)","Küçük, odaklı interface'ler (Interface Segregation)","Soyutlamaya bağımlılık (Dependency Inversion)"],e:"Mülakatta sadece saymak yetmez, her harf için bir cümlelik örnek hazırla."}
+{t:"order",q:"SOLID'i harf sırasıyla diz",s:["Tek sorumluluk (Single Responsibility)","Genişlemeye açık, değişime kapalı (Open/Closed)","Alt tip üst tipin yerine geçer (Liskov)","Küçük, odaklı interface'ler (Interface Segregation)","Soyutlamaya bağımlılık (Dependency Inversion)"],e:"Mülakatta sadece saymak yetmez, her harf için bir cümlelik örnek hazırla."},
+{q:"`final` sınıfta, metotta ve alanda ne anlama gelir?",a:["Miras alınamaz, override edilemez, yeniden atanamaz","Nesnesi üretilemez, çağrılamaz, okunamaz","Miras alınamaz, overload edilemez, içeriği değişemez","Static olur, tek kez çalışır, null olamaz"],e:"String ve Integer final sınıflardır: kimse alt sınıf yazıp immutable davranışı bozamasın diye."},
+{q:"Immutable sınıf yazarken hangisi GEREKMEZ?",a:["Her alan için setter yazmak","Sınıfı final yapmak ya da kalıtımı engellemek","Alanları private final yapmak","Liste gibi alanların kopyasını almak"],e:"`final List` tek başına yetmez: referans sabittir ama içi değişir. Constructor'da `List.copyOf` ile kopyala."}
 ]},
 { k:"hata", ad:"String ve exception'lar", boss:"Exception Ebru", laf:"Beni catch edebileceğini mi sandın?", son:"Tamam... finally bitti.", renk:"#d8433b", soru:[
 {q:"String neden immutable?",a:["Pool paylaşımı, güvenlik, thread safety ve sabit hash için","Daha az metot içersin diye","Heap yerine stack'te tutulup GC'den tamamen muaf olsun diye","char dizileri değiştirilemediği için"],e:"Değişebilseydi pool'daki tek nesneyi değiştiren herkesi etkilerdi. HashMap key'i olarak da güvenlidir; hash'i saklanabilir."},
@@ -321,6 +323,81 @@ for (Siparis s : l) {
 }`,n:2,e:"Her turda ürünler için ayrı sorgu gider. Repo'ya `JOIN FETCH s.urunler` içeren bir sorgu yaz."},
 {t:"sort",q:"Pattern hangi aileden?",b:["Oluşturucu","Yapısal","Davranışsal"],i:[["Singleton",0],["Adapter",1],["Observer",2],["Builder",0],["Decorator",1],["Strategy",2],["Factory Method",0],["Proxy",1],["Template Method",2],["Facade",1]],e:"Java'dan örnek ver: BufferedReader = Decorator, StringBuilder = Builder benzeri, Spring AOP = Proxy, JdbcTemplate = Template."},
 {t:"order",q:"SQL'in mantıksal çalışma sırası",s:["FROM ve JOIN","WHERE","GROUP BY","HAVING","SELECT","ORDER BY","LIMIT"],e:"SELECT'te verdiğin alias'ı WHERE'de kullanamamanın sebebi budur: WHERE daha önce çalışır."}
+]},
+{ k:"canli", ad:"Canlı kodlama ve SQL", boss:"Ada Palindrom", laf:"Adımı tersten oku. Yine ben!", son:"Adil bir yenilgi... yani lida.", renk:"#a8433f", soru:[
+{q:"Klasik live coding: cümlede kaç tane \"not\" var? Ekrana ne yazar?",c:`String s = "This is not not";
+int adet = 0, i = 0;
+while ((i = s.indexOf("not", i)) != -1) {
+    adet++;
+    i += 3;
+}
+System.out.println(adet);`,a:["2","1","3","Sonsuz döngüye girer"],e:"indexOf bulamayınca -1 döner. `i += 3` olmasaydı hep aynı \"not\"u bulur, sonsuz döngüye girerdi."},
+{q:"\"nothing is not easy\" içinde yalnızca KELİME olarak \"not\" sayılacak. Hangisi doğru?",a:["split ile kelimelere böl, equals ile say","indexOf ile \"not\" geçen her yeri say","contains(\"not\") true dönerse 1 yaz, bitir","Harfleri say, n, o ve t'nin en küçüğünü al"],e:"indexOf, \"nothing\" içindeki not'u da sayar. Kodlamaya başlamadan sor: \"Kelime mi, alt metin mi? Büyük küçük harf önemli mi?\" Bu soru artı puan getirir."},
+{q:"İki metin anagram mı? İkisini sıralayıp karşılaştırdın. Zaman karmaşıklığı?",a:["O(n log n)","O(n)","O(n²)","O(log n)"],e:"Maliyeti sıralama belirler. Harfleri `int[26]` ya da Map ile sayarsan O(n) olur. Mülakatçının \"optimize et\" derken beklediği cevap budur."},
+{q:"Palindrome'u iki ucundan ortaya gelen iki index ile kontrol ettin. Maliyet?",a:["O(n) zaman, O(1) ek bellek","O(n) zaman, O(n) ek bellek","O(n²) zaman, O(1) ek bellek","O(log n) zaman, O(1) ek bellek"],e:"StringBuilder.reverse() de O(n) zamandır ama metnin kopyası için O(n) bellek ister."},
+{q:"Bu kodun zaman karmaşıklığı ne?",c:`for (int i = 0; i < n; i++)
+    for (int j = i + 1; j < n; j++)
+        if (a[i] == a[j]) return true;
+return false;`,a:["O(n²)","O(n)","O(n log n)","O(2n)"],e:"Yaklaşık n²/2 karşılaştırma yapar, sabit çarpan atılır. En kötü durum: hiç kopya olmaması."},
+{q:"Aynı kopya arama kodunu nasıl optimize edersin?",a:["Gezerken HashSet'e ekle, add false dönerse kopya var","İçteki döngüyü ayrı bir metoda taşı","Diziyi LinkedList'e çevirip contains ile ara","İki döngüyü de parallelStream ile aynı anda çalıştır"],e:"O(n) zamana iner, karşılığında O(n) bellek harcarsın. Bu takası (trade-off) sesli söyle."},
+{q:"Bu döngünün zaman karmaşıklığı ne?",c:`for (int i = 1; i < n; i *= 2)
+    System.out.println(i);`,a:["O(log n)","O(n)","O(n/2)","O(n²)"],e:"i her turda ikiye katlanıyor: 1 milyon için yaklaşık 20 tur. Binary search de aynı mantıkla O(log n)'dir."},
+{q:"4 thread aynı sayacı artırıyor, hepsi join edildi. Ne yazar?",c:`static int sayac = 0;
+// 4 thread'in her biri:
+for (int i = 0; i < 1000; i++) sayac++;
+// hepsi bitince:
+System.out.println(sayac);`,a:["En fazla 4000, sonuç değişebilir","Her zaman tam 4000","Her zaman 1000","4000'den büyük de çıkabilir, değişir"],e:"`sayac++` oku, artır, yaz adımlarıdır; thread'ler birbirinin artışını ezebilir. Buna race condition denir."},
+{q:"4 thread'li sayacı düzeltmenin en uygun yolu?",a:["AtomicInteger ve incrementAndGet()","Alanı volatile yapmak","Her artıştan sonra Thread.sleep(1)","Thread sayısını 2'ye düşürmek"],e:"volatile görünürlük sağlar ama ++ yine atomik olmaz. synchronized da doğru çalışır. Çok yoğun yazmada LongAdder daha hızlıdır."},
+{q:"Bu kod sonunda hangi hatayı verir?",c:`List<byte[]> l = new ArrayList<>();
+while (true) {
+    l.add(new byte[1024 * 1024]);
+}`,a:["OutOfMemoryError","StackOverflowError","ConcurrentModificationException","ArrayIndexOutOfBoundsException"],e:"Liste her diziye referans tuttuğu için GC hiçbirini toplayamaz. StackOverflowError ise genelde bitmeyen recursion'dan gelir."},
+{q:"En çok EFT yapan ilk 5 isteniyor. 5. sırada eşitlik varsa hepsi gelsin. Hangisi?",a:["RANK() OVER (...) ile sıra <= 5","ORDER BY ... LIMIT 5","ROW_NUMBER() OVER (...) ile sıra <= 5","SELECT DISTINCT ... LIMIT 5"],e:"LIMIT ve ROW_NUMBER eşitlerden birini rastgele eler. RANK eşitlere aynı sırayı verir."},
+{t:"bug",q:"Anagram kontrolü hep false dönüyor. Hatalı satır?",c:`static boolean anagram(String a, String b) {
+    char[] x = a.toCharArray(), y = b.toCharArray();
+    Arrays.sort(x);
+    Arrays.sort(y);
+    return x.equals(y);
+}`,n:4,e:"Dizilerde equals referans karşılaştırır. Doğrusu `Arrays.equals(x, y)`."},
+{t:"bug",q:"\"kabak\" bile palindrome çıkmıyor! Hatalı satır?",c:`static boolean palindrom(String s) {
+    var ters = new StringBuilder(s).reverse();
+    return ters.equals(s);
+}`,n:2,e:"StringBuilder, equals'ı ezmez ve zaten String ile aynı tip değildir. `ters.toString().equals(s)` yaz."},
+{t:"bug",q:"En çok kullanılan uygulamalar sorgusu hata veriyor. Hangi satır?",c:`SELECT uygulama, COUNT(*) AS acilis
+FROM kullanim
+WHERE COUNT(*) > 10
+GROUP BY uygulama
+ORDER BY acilis DESC;`,n:2,e:"WHERE gruplamadan önce çalışır, COUNT'u göremez. GROUP BY'dan sonra `HAVING COUNT(*) > 10` yaz."},
+{t:"sort",q:"İşlemi zaman karmaşıklığına at",b:["O(1)","O(log n)","O(n)","O(n²)"],i:[["ArrayList.get(i)",0],["Binary search",1],["LinkedList.get(i)",2],["Bubble sort",3],["HashMap.get (ortalama)",0],["TreeMap.get",1],["ArrayList.contains",2],["İç içe iki tam döngü",3],["Metni ters çevirme",2]],e:"\"Karmaşıklığı ne, nasıl iyileştirirsin?\" sorusu live coding'in değişmez ikinci yarısıdır."},
+{t:"order",kod:1,q:"Son 3 ayda en çok EFT yapan ilk 5 müşteri. Sorguyu kur!",s:["SELECT musteri_id, COUNT(*) AS adet","FROM eft","WHERE tarih >= CURRENT_DATE - INTERVAL '3 months'","GROUP BY musteri_id","ORDER BY adet DESC","LIMIT 5;"],e:"PostgreSQL yazımı. Oracle'da `ADD_MONTHS(SYSDATE, -3)` ve `FETCH FIRST 5 ROWS ONLY` kullanılır. Önce sor: \"En çok derken adet mi, tutar mı?\" Tutarsa SUM(tutar)."},
+{t:"order",kod:1,q:"Metinde kelimeyi sayan metodu kur (\"This is not not\" → 2)",s:["static int say(String s, String k) {","  int adet = 0, i = 0;","  while ((i = s.indexOf(k, i)) != -1) {","    adet++; i += k.length(); }","  return adet; }"],e:"Kısa alternatif: `Arrays.stream(s.split(\" \")).filter(\"not\"::equals).count()`. İkisini de bil, farkını anlat."},
+{t:"order",kod:1,q:"Palindrome kontrolünü iki index ile kur",s:["static boolean palindrom(String s) {","  int i = 0, j = s.length() - 1;","  while (i < j)","    if (s.charAt(i++) != s.charAt(j--)) return false;","  return true; }"],e:"Sınır durumlarını kendin söyle: boş metin, tek harf, büyük küçük harf, boşluklar, null."},
+{t:"order",kod:1,q:"Anagram'ı O(n) ile kur (yalnızca a-z)",s:["static boolean anagram(String a, String b) {","  if (a.length() != b.length()) return false;\n  int[] say = new int[26];","  for (int i = 0; i < a.length(); i++) {\n    say[a.charAt(i) - 'a']++; say[b.charAt(i) - 'a']--; }","  for (int n : say) if (n != 0) return false;","  return true; }"],e:"Bir metin sayacı artırır, diğeri azaltır; anagramsa hepsi 0 kalır. Türkçe karakter gelecekse dizi yerine `Map<Character, Integer>` kullan."}
+]},
+{ k:"sistem", ad:"Sistem ve mimari", boss:"Kafka Kâzım", laf:"Bir sabah uyandım, partition olmuşum.", son:"Offset'im... commit edilemedi...", renk:"#5b6b2f", soru:[
+{q:"İki ayrı bean, ikisi de `@Transactional`. İçteki RuntimeException attı, dıştaki yakalayıp devam etti. Sonuç?",a:["Hepsi geri alınır, UnexpectedRollbackException gelir","Dıştaki commit olur, sadece içteki geri alınır","İkisi de commit olur, çünkü hata yakalandı","İçteki commit olur, dıştaki geri alınır"],e:"Varsayılan REQUIRED'da ikisi tek transaction'dır. İçteki onu rollback-only işaretler, dıştaki commit edemez."},
+{q:"Sipariş geri alınsa bile denetim kaydı kalmalı. Kayıt metodunun propagation'ı?",a:["REQUIRES_NEW","REQUIRED","SUPPORTS","MANDATORY"],e:"Dıştaki transaction askıya alınır, yenisi kendi başına commit olur. Dikkat: ikinci bir bağlantı harcar ve metot başka bean'de olmalıdır."},
+{q:"gRPC nedir?",a:["HTTP/2 üzerinde Protobuf ile çalışan RPC framework'ü","JSON mesajlarını kuyrukta saklayan bir message broker","REST API'leri belgelemek için bir standart","Spring'in dahili HTTP istemcisi"],e:"Sözleşme .proto dosyasıdır, kod ondan üretilir. Servisler arası hızlı iletişim ve streaming için iyidir; tarayıcıdan doğrudan çağırmak için ara katman gerekir."},
+{q:"Kafka'da topic'ler neye göre oluşturulur?",a:["İş olayının türüne göre, örneğin siparis-olusturuldu","Her consumer için ayrı bir topic olacak şekilde","Her müşteri için ayrı bir topic olacak şekilde","Sunucu sayısı kadar, eşit bölünerek"],e:"Aynı anlam ve şemadaki olaylar bir topic'tedir. Partition sayısını ise hedef hız ve paralel consumer sayısı belirler."},
+{q:"Kafka'da bir müşterinin mesajları sırayla işlenmeli. Ne yaparsın?",a:["Mesaj key'i olarak müşteri id'sini verirsin","Consumer sayısını partition sayısından fazla yaparsın","Mesajlara tarih ekler, topic'e güvenirsin","Her mesajı bütün partition'lara yazarsın"],e:"Sıra yalnızca partition içinde garantidir. Aynı key aynı partition'a gider (partition sayısı değişmedikçe)."},
+{q:"NoSQL'de ACID nasıl sağlanır?",a:["Birlikte değişen veriyi tek dokümanda tut, gerekirse transaction aç","Hiçbir şekilde sağlanamaz, ilişkisel veritabanı şarttır","Her yazmayı bütün replica'lara aynı anda gönderip onay beklemeyerek","Replica sayısını tek sayıda tutarak"],e:"MongoDB'de tek doküman yazımı atomiktir, 4.0'dan beri çok dokümanlı transaction da var. Servisler arasında ise Saga ve outbox pattern konuşulur."},
+{q:"Eventual consistency ne demek?",a:["Yeni yazma olmazsa kopyalar bir süre sonra aynı değere ulaşır","Her okuma en son yazılan değeri kesin görür","Bütün kopyalar aynı anda güncellenir, okuma o sırada bekletilir","Hatalı yazmalar otomatik geri alınır"],e:"Beğeni sayısı için uygun, hesap bakiyesi için risklidir. CAP: ağ bölünmesinde tutarlılık ile erişilebilirlik arasında seçim yaparsın."},
+{q:"Son kalan konser biletine binlerce kişi aynı anda basıyor. Çakışma çok sık. Hangi kilit?",a:["Pessimistic: satırı SELECT ... FOR UPDATE ile kilitle","Optimistic: @Version ekle, çakışma olunca hata zaten hiç oluşmaz","Kilit gerekmez, son yazan kazansın","Sadece Java'da synchronized kullan"],e:"Çakışma seyrekse optimistic iyidir; sıksa sürekli hata ve tekrar deneme üretir. synchronized tek JVM'i korur, uygulama birden çok kopyaysa yetmez."},
+{q:"\"Şifremi unuttum\" token'ı veritabanında nasıl saklanmalı?",a:["Hash'li, kısa süreli ve tek kullanımlık","Düz metin, kullanıcı tekrar istesin diye","Kullanıcının eski şifresiyle birlikte","Süresiz, her seferinde aynı token"],e:"Veritabanı sızarsa düz token ile hesap ele geçirilir. Token'ı şifre gibi düşün."},
+{q:"\"Şifremi unuttum\"a kayıtlı olmayan e-posta yazıldı. Ne dersin?",a:["\"Kayıtlıysa bağlantı gönderdik\", her durumda aynı mesaj","\"Bu e-posta sistemde kayıtlı değil\"","404 dönüp kayıt sayfasına yönlendiririm","Yine de o adrese şifre sıfırlama bağlantısı atarım"],e:"Farklı mesaj verirsen saldırgan kimin üye olduğunu öğrenir (user enumeration). İstek sayısını da sınırla."},
+{q:"QR ile ATM'den para çekerken QR'ın içinde ne olmalı?",a:["ATM kimliği ve tek kullanımlık, kısa ömürlü oturum kodu","Müşterinin kart numarası ve şifresi","Müşterinin adı, güncel bakiyesi ve günlük çekim limiti","ATM'nin yönetici şifresi"],e:"Telefon bu kodu bankaya yollar, banka da doğru ATM ile giriş yapmış müşteriyi eşler. Kısa ömür, QR'ın fotoğrafının sonradan kullanılmasını önler."},
+{t:"bug",q:"Güvenlik testi bu şifre sıfırlamadan geçmedi. Hangi satır?",c:`Kisi k = repo.emaileGoreBul(email);
+String token = "" + new Random().nextInt(9999);
+repo.tokenKaydet(k.id(), hash(token), DK_15);
+mail.gonder(email, baglanti(token));`,n:1,e:"10 bin ihtimal saniyeler içinde denenir, Random da tahmin edilebilir. SecureRandom ile en az 128 bit üret."},
+{t:"bug",q:"Uygulama çökünce ödeme mesajları kayboluyor. Suçlu satır?",c:`var kayitlar = consumer.poll(Duration.ofSeconds(1));
+consumer.commitSync();
+for (var k : kayitlar) {
+    odemeyiIsle(k.value());
+}`,n:1,e:"Offset işlemeden önce commit edildi: çökersen mesajlar okunmuş sayılır. İşledikten sonra commit et. Mesaj iki kez gelebileceği için işlemi idempotent yap."},
+{t:"sort",q:"Hangi teknolojiyi anlatıyor?",b:["REST","gRPC","Kafka"],i:[["GET /users/5",0],[".proto sözleşmesi",1],["Consumer group",2],["Tarayıcıdan kolay çağrı",0],["İkili Protobuf verisi",1],["Olayı birçok servise yayma",2],["201 Created",0],["İki yönlü streaming",1],["Eski mesajları tekrar okuma",2]],e:"REST ve gRPC'de çağıran cevap bekler. Kafka'da üretici mesajı bırakır, kimin ne zaman okuduğunu bilmez."},
+{t:"order",q:"Şifremi unuttum nasıl çalışır?",s:["Kullanıcı e-postasını yazar","Sunucu rastgele, tek kullanımlık token üretir","Token'ın hash'i son kullanma tarihiyle kaydedilir","Token'lı bağlantı e-postayla gider","Kullanıcı bağlantıdan yeni şifresini yollar","Token'ın hash'i ve süresi kontrol edilir","Yeni şifre hash'lenir, token ve oturumlar iptal edilir"],e:"Şifre için BCrypt veya Argon2 kullan. Eski şifre asla e-postayla gönderilmez; gönderilebiliyorsa düz metin saklanıyordur."},
+{t:"order",q:"QR ile ATM'den para çekme nasıl çalışır?",s:["ATM, kimliği ve tek kullanımlık kodla QR gösterir","Mobil uygulama QR'ı okur","Uygulama kodu müşterinin oturumuyla bankaya yollar","Banka ATM ile müşteriyi eşler","Müşteri tutarı girip onaylar","Banka limiti ve bakiyeyi kontrol eder","Banka ATM'ye \"parayı ver\" komutu yollar"],e:"Bu tipik bir tasarım, bankadan bankaya değişir. Artı puan: ATM parayı veremezse işlem geri alınır, aynı istek iki kez gelirse para bir kez çekilir."}
 ]}
 ];
 const FINAL = { k:"final", ad:"Son mülakat", boss:"CTO Cengiz", laf:"Demek buraya kadar indin. Kendinden bahset biraz...", son:"İşe alındın. Pazartesi başlıyorsun.", renk:"#7d2c48", soru:[] };

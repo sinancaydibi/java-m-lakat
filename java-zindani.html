@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
 <title>Java Zindanı</title>
-<meta name="claude:search" content="Java Zindanı, Java mülakat sorularını savaşarak çözdüğün Türkçe bir tarayıcı oyunu. Kahve fincanı kahramanla on bir odalı zindana iner, her odada bir boss ile soru, hata avı, kova yağmuru ve sıralama oynarsın. Renkli, çizgi film tarzı; java interview quiz game, RPG, flashcard destesi.">
+<meta name="claude:search" content="Java Zindanı, Java mülakat sorularını savaşarak çözdüğün Türkçe bir tarayıcı oyunu. Kahve fincanı kahramanla on üç odalı zindana iner, her odada bir boss ile soru, hata avı, kova yağmuru ve sıralama oynarsın. Renkli, çizgi film tarzı; java interview quiz game, RPG, flashcard destesi.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=JetBrains+Mono:wght@500;700&family=Nunito:wght@500;700;800&display=swap">
 <style>
@@ -90,7 +90,7 @@ pre .dogru{background:#1c7a3e!important}pre .yanlis{background:#a11f33!important
 .damla.dogru{background:#a9e3b0}.damla.yanlis{background:#ffb0b0}
 .kovalar{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin-top:10px}.kovalar button{border-radius:8px 8px 22px 22px;min-height:68px;padding:6px;background:var(--gunes);overflow-wrap:anywhere}
 .kovalar .dogru{background:#7fd38c}
-.adimlar{display:grid;gap:9px}.adim{text-align:left;display:flex;gap:10px;align-items:center;font-weight:700}.adim:disabled{opacity:1}.adim b{flex:none;width:28px;height:28px;border:2px dashed var(--ink);border-radius:50%;display:grid;place-items:center}
+.adimlar{display:grid;gap:9px}.adim{text-align:left;display:flex;gap:10px;align-items:center;font-weight:700}.adim:disabled{opacity:1}.adim.k span{font:500 14px/1.5 "JetBrains Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere;font-variant-ligatures:none}.adim b{flex:none;width:28px;height:28px;border:2px dashed var(--ink);border-radius:50%;display:grid;place-items:center}
 .son{text-align:center;padding-top:8px}.son h2{font-size:clamp(34px,6vw,52px)}.son .yildiz svg{width:56px}.son .yildiz{margin:10px}.son .dizi{justify-content:center;margin:18px 0}
 .hatalar{text-align:left;display:grid;gap:10px;margin-top:12px;padding:0;list-style:none}.hatalar li{background:var(--kagit);border-radius:12px;padding:10px 14px}
 
@@ -124,7 +124,7 @@ label{display:flex;gap:12px;align-items:center;font-weight:700;min-height:44px}i
    Çoktan seçmeli: {q, c:kod, a:[DOĞRU, yanlış, yanlış, yanlış], e:açıklama}   (şıklar oyunda karışır)
    Hata avı:       {t:"bug", q, c:kod, n:hatalı satır (0'dan başlar), e}
    Yağmur:         {t:"sort", q, b:[kovalar], i:[[metin, kova no], ...], e}
-   Sıralama:       {t:"order", q, s:[doğru sırayla adımlar], e}
+   Sıralama:       {t:"order", q, s:[doğru sırayla adımlar], e}   (kod:1 eklersen kod gibi görünür)
    Yeni soruyu her odanın SONUNA ekle; ilerleme kaydı sıra numarasına bağlı. */
 const ODALAR = [
 { k:"temel", ad:"Java temelleri", boss:"Null Nuri", laf:"Ben yokum. Ama bana dokunursan patlarsın.", son:"NullPointerException... beni yakaladın.", renk:"#e07a4b", soru:[
@@ -207,7 +207,9 @@ class Kedi extends Hayvan {
     void ye() {}
 }`,n:3,e:"Override ederken erişim daraltılamaz. public metot, alt sınıfta da public olmalı."},
 {t:"sort",q:"Özellik kime ait?",b:["Sadece interface","Sadece abstract class","İkisi de"],i:[["Çoklu uygulanabilir",0],["Constructor'ı var",1],["Soyut metot içerir",2],["Instance alan tutar",1],["Alanları hep public static final",0],["new ile üretilemez",2],["Gövdeli metodu olabilir",2],["implements ile kullanılır",0],["protected metodu olabilir",1]],e:"Java 8'den beri interface'te default ve static, 9'dan beri private metot da olabilir. Temel fark: state, constructor ve çoklu uygulama."},
-{t:"order",q:"SOLID'i harf sırasıyla diz",s:["Tek sorumluluk (Single Responsibility)","Genişlemeye açık, değişime kapalı (Open/Closed)","Alt tip üst tipin yerine geçer (Liskov)","Küçük, odaklı interface'ler (Interface Segregation)","Soyutlamaya bağımlılık (Dependency Inversion)"],e:"Mülakatta sadece saymak yetmez, her harf için bir cümlelik örnek hazırla."}
+{t:"order",q:"SOLID'i harf sırasıyla diz",s:["Tek sorumluluk (Single Responsibility)","Genişlemeye açık, değişime kapalı (Open/Closed)","Alt tip üst tipin yerine geçer (Liskov)","Küçük, odaklı interface'ler (Interface Segregation)","Soyutlamaya bağımlılık (Dependency Inversion)"],e:"Mülakatta sadece saymak yetmez, her harf için bir cümlelik örnek hazırla."},
+{q:"`final` sınıfta, metotta ve alanda ne anlama gelir?",a:["Miras alınamaz, override edilemez, yeniden atanamaz","Nesnesi üretilemez, çağrılamaz, okunamaz","Miras alınamaz, overload edilemez, içeriği değişemez","Static olur, tek kez çalışır, null olamaz"],e:"String ve Integer final sınıflardır: kimse alt sınıf yazıp immutable davranışı bozamasın diye."},
+{q:"Immutable sınıf yazarken hangisi GEREKMEZ?",a:["Her alan için setter yazmak","Sınıfı final yapmak ya da kalıtımı engellemek","Alanları private final yapmak","Liste gibi alanların kopyasını almak"],e:"`final List` tek başına yetmez: referans sabittir ama içi değişir. Constructor'da `List.copyOf` ile kopyala."}
 ]},
 { k:"hata", ad:"String ve exception'lar", boss:"Exception Ebru", laf:"Beni catch edebileceğini mi sandın?", son:"Tamam... finally bitti.", renk:"#d8433b", soru:[
 {q:"String neden immutable?",a:["Pool paylaşımı, güvenlik, thread safety ve sabit hash için","Daha az metot içersin diye","Heap yerine stack'te tutulup GC'den tamamen muaf olsun diye","char dizileri değiştirilemediği için"],e:"Değişebilseydi pool'daki tek nesneyi değiştiren herkesi etkilerdi. HashMap key'i olarak da güvenlidir; hash'i saklanabilir."},
@@ -443,6 +445,81 @@ for (Siparis s : l) {
 }`,n:2,e:"Her turda ürünler için ayrı sorgu gider. Repo'ya `JOIN FETCH s.urunler` içeren bir sorgu yaz."},
 {t:"sort",q:"Pattern hangi aileden?",b:["Oluşturucu","Yapısal","Davranışsal"],i:[["Singleton",0],["Adapter",1],["Observer",2],["Builder",0],["Decorator",1],["Strategy",2],["Factory Method",0],["Proxy",1],["Template Method",2],["Facade",1]],e:"Java'dan örnek ver: BufferedReader = Decorator, StringBuilder = Builder benzeri, Spring AOP = Proxy, JdbcTemplate = Template."},
 {t:"order",q:"SQL'in mantıksal çalışma sırası",s:["FROM ve JOIN","WHERE","GROUP BY","HAVING","SELECT","ORDER BY","LIMIT"],e:"SELECT'te verdiğin alias'ı WHERE'de kullanamamanın sebebi budur: WHERE daha önce çalışır."}
+]},
+{ k:"canli", ad:"Canlı kodlama ve SQL", boss:"Ada Palindrom", laf:"Adımı tersten oku. Yine ben!", son:"Adil bir yenilgi... yani lida.", renk:"#a8433f", soru:[
+{q:"Klasik live coding: cümlede kaç tane \"not\" var? Ekrana ne yazar?",c:`String s = "This is not not";
+int adet = 0, i = 0;
+while ((i = s.indexOf("not", i)) != -1) {
+    adet++;
+    i += 3;
+}
+System.out.println(adet);`,a:["2","1","3","Sonsuz döngüye girer"],e:"indexOf bulamayınca -1 döner. `i += 3` olmasaydı hep aynı \"not\"u bulur, sonsuz döngüye girerdi."},
+{q:"\"nothing is not easy\" içinde yalnızca KELİME olarak \"not\" sayılacak. Hangisi doğru?",a:["split ile kelimelere böl, equals ile say","indexOf ile \"not\" geçen her yeri say","contains(\"not\") true dönerse 1 yaz, bitir","Harfleri say, n, o ve t'nin en küçüğünü al"],e:"indexOf, \"nothing\" içindeki not'u da sayar. Kodlamaya başlamadan sor: \"Kelime mi, alt metin mi? Büyük küçük harf önemli mi?\" Bu soru artı puan getirir."},
+{q:"İki metin anagram mı? İkisini sıralayıp karşılaştırdın. Zaman karmaşıklığı?",a:["O(n log n)","O(n)","O(n²)","O(log n)"],e:"Maliyeti sıralama belirler. Harfleri `int[26]` ya da Map ile sayarsan O(n) olur. Mülakatçının \"optimize et\" derken beklediği cevap budur."},
+{q:"Palindrome'u iki ucundan ortaya gelen iki index ile kontrol ettin. Maliyet?",a:["O(n) zaman, O(1) ek bellek","O(n) zaman, O(n) ek bellek","O(n²) zaman, O(1) ek bellek","O(log n) zaman, O(1) ek bellek"],e:"StringBuilder.reverse() de O(n) zamandır ama metnin kopyası için O(n) bellek ister."},
+{q:"Bu kodun zaman karmaşıklığı ne?",c:`for (int i = 0; i < n; i++)
+    for (int j = i + 1; j < n; j++)
+        if (a[i] == a[j]) return true;
+return false;`,a:["O(n²)","O(n)","O(n log n)","O(2n)"],e:"Yaklaşık n²/2 karşılaştırma yapar, sabit çarpan atılır. En kötü durum: hiç kopya olmaması."},
+{q:"Aynı kopya arama kodunu nasıl optimize edersin?",a:["Gezerken HashSet'e ekle, add false dönerse kopya var","İçteki döngüyü ayrı bir metoda taşı","Diziyi LinkedList'e çevirip contains ile ara","İki döngüyü de parallelStream ile aynı anda çalıştır"],e:"O(n) zamana iner, karşılığında O(n) bellek harcarsın. Bu takası (trade-off) sesli söyle."},
+{q:"Bu döngünün zaman karmaşıklığı ne?",c:`for (int i = 1; i < n; i *= 2)
+    System.out.println(i);`,a:["O(log n)","O(n)","O(n/2)","O(n²)"],e:"i her turda ikiye katlanıyor: 1 milyon için yaklaşık 20 tur. Binary search de aynı mantıkla O(log n)'dir."},
+{q:"4 thread aynı sayacı artırıyor, hepsi join edildi. Ne yazar?",c:`static int sayac = 0;
+// 4 thread'in her biri:
+for (int i = 0; i < 1000; i++) sayac++;
+// hepsi bitince:
+System.out.println(sayac);`,a:["En fazla 4000, sonuç değişebilir","Her zaman tam 4000","Her zaman 1000","4000'den büyük de çıkabilir, değişir"],e:"`sayac++` oku, artır, yaz adımlarıdır; thread'ler birbirinin artışını ezebilir. Buna race condition denir."},
+{q:"4 thread'li sayacı düzeltmenin en uygun yolu?",a:["AtomicInteger ve incrementAndGet()","Alanı volatile yapmak","Her artıştan sonra Thread.sleep(1)","Thread sayısını 2'ye düşürmek"],e:"volatile görünürlük sağlar ama ++ yine atomik olmaz. synchronized da doğru çalışır. Çok yoğun yazmada LongAdder daha hızlıdır."},
+{q:"Bu kod sonunda hangi hatayı verir?",c:`List<byte[]> l = new ArrayList<>();
+while (true) {
+    l.add(new byte[1024 * 1024]);
+}`,a:["OutOfMemoryError","StackOverflowError","ConcurrentModificationException","ArrayIndexOutOfBoundsException"],e:"Liste her diziye referans tuttuğu için GC hiçbirini toplayamaz. StackOverflowError ise genelde bitmeyen recursion'dan gelir."},
+{q:"En çok EFT yapan ilk 5 isteniyor. 5. sırada eşitlik varsa hepsi gelsin. Hangisi?",a:["RANK() OVER (...) ile sıra <= 5","ORDER BY ... LIMIT 5","ROW_NUMBER() OVER (...) ile sıra <= 5","SELECT DISTINCT ... LIMIT 5"],e:"LIMIT ve ROW_NUMBER eşitlerden birini rastgele eler. RANK eşitlere aynı sırayı verir."},
+{t:"bug",q:"Anagram kontrolü hep false dönüyor. Hatalı satır?",c:`static boolean anagram(String a, String b) {
+    char[] x = a.toCharArray(), y = b.toCharArray();
+    Arrays.sort(x);
+    Arrays.sort(y);
+    return x.equals(y);
+}`,n:4,e:"Dizilerde equals referans karşılaştırır. Doğrusu `Arrays.equals(x, y)`."},
+{t:"bug",q:"\"kabak\" bile palindrome çıkmıyor! Hatalı satır?",c:`static boolean palindrom(String s) {
+    var ters = new StringBuilder(s).reverse();
+    return ters.equals(s);
+}`,n:2,e:"StringBuilder, equals'ı ezmez ve zaten String ile aynı tip değildir. `ters.toString().equals(s)` yaz."},
+{t:"bug",q:"En çok kullanılan uygulamalar sorgusu hata veriyor. Hangi satır?",c:`SELECT uygulama, COUNT(*) AS acilis
+FROM kullanim
+WHERE COUNT(*) > 10
+GROUP BY uygulama
+ORDER BY acilis DESC;`,n:2,e:"WHERE gruplamadan önce çalışır, COUNT'u göremez. GROUP BY'dan sonra `HAVING COUNT(*) > 10` yaz."},
+{t:"sort",q:"İşlemi zaman karmaşıklığına at",b:["O(1)","O(log n)","O(n)","O(n²)"],i:[["ArrayList.get(i)",0],["Binary search",1],["LinkedList.get(i)",2],["Bubble sort",3],["HashMap.get (ortalama)",0],["TreeMap.get",1],["ArrayList.contains",2],["İç içe iki tam döngü",3],["Metni ters çevirme",2]],e:"\"Karmaşıklığı ne, nasıl iyileştirirsin?\" sorusu live coding'in değişmez ikinci yarısıdır."},
+{t:"order",kod:1,q:"Son 3 ayda en çok EFT yapan ilk 5 müşteri. Sorguyu kur!",s:["SELECT musteri_id, COUNT(*) AS adet","FROM eft","WHERE tarih >= CURRENT_DATE - INTERVAL '3 months'","GROUP BY musteri_id","ORDER BY adet DESC","LIMIT 5;"],e:"PostgreSQL yazımı. Oracle'da `ADD_MONTHS(SYSDATE, -3)` ve `FETCH FIRST 5 ROWS ONLY` kullanılır. Önce sor: \"En çok derken adet mi, tutar mı?\" Tutarsa SUM(tutar)."},
+{t:"order",kod:1,q:"Metinde kelimeyi sayan metodu kur (\"This is not not\" → 2)",s:["static int say(String s, String k) {","  int adet = 0, i = 0;","  while ((i = s.indexOf(k, i)) != -1) {","    adet++; i += k.length(); }","  return adet; }"],e:"Kısa alternatif: `Arrays.stream(s.split(\" \")).filter(\"not\"::equals).count()`. İkisini de bil, farkını anlat."},
+{t:"order",kod:1,q:"Palindrome kontrolünü iki index ile kur",s:["static boolean palindrom(String s) {","  int i = 0, j = s.length() - 1;","  while (i < j)","    if (s.charAt(i++) != s.charAt(j--)) return false;","  return true; }"],e:"Sınır durumlarını kendin söyle: boş metin, tek harf, büyük küçük harf, boşluklar, null."},
+{t:"order",kod:1,q:"Anagram'ı O(n) ile kur (yalnızca a-z)",s:["static boolean anagram(String a, String b) {","  if (a.length() != b.length()) return false;\n  int[] say = new int[26];","  for (int i = 0; i < a.length(); i++) {\n    say[a.charAt(i) - 'a']++; say[b.charAt(i) - 'a']--; }","  for (int n : say) if (n != 0) return false;","  return true; }"],e:"Bir metin sayacı artırır, diğeri azaltır; anagramsa hepsi 0 kalır. Türkçe karakter gelecekse dizi yerine `Map<Character, Integer>` kullan."}
+]},
+{ k:"sistem", ad:"Sistem ve mimari", boss:"Kafka Kâzım", laf:"Bir sabah uyandım, partition olmuşum.", son:"Offset'im... commit edilemedi...", renk:"#5b6b2f", soru:[
+{q:"İki ayrı bean, ikisi de `@Transactional`. İçteki RuntimeException attı, dıştaki yakalayıp devam etti. Sonuç?",a:["Hepsi geri alınır, UnexpectedRollbackException gelir","Dıştaki commit olur, sadece içteki geri alınır","İkisi de commit olur, çünkü hata yakalandı","İçteki commit olur, dıştaki geri alınır"],e:"Varsayılan REQUIRED'da ikisi tek transaction'dır. İçteki onu rollback-only işaretler, dıştaki commit edemez."},
+{q:"Sipariş geri alınsa bile denetim kaydı kalmalı. Kayıt metodunun propagation'ı?",a:["REQUIRES_NEW","REQUIRED","SUPPORTS","MANDATORY"],e:"Dıştaki transaction askıya alınır, yenisi kendi başına commit olur. Dikkat: ikinci bir bağlantı harcar ve metot başka bean'de olmalıdır."},
+{q:"gRPC nedir?",a:["HTTP/2 üzerinde Protobuf ile çalışan RPC framework'ü","JSON mesajlarını kuyrukta saklayan bir message broker","REST API'leri belgelemek için bir standart","Spring'in dahili HTTP istemcisi"],e:"Sözleşme .proto dosyasıdır, kod ondan üretilir. Servisler arası hızlı iletişim ve streaming için iyidir; tarayıcıdan doğrudan çağırmak için ara katman gerekir."},
+{q:"Kafka'da topic'ler neye göre oluşturulur?",a:["İş olayının türüne göre, örneğin siparis-olusturuldu","Her consumer için ayrı bir topic olacak şekilde","Her müşteri için ayrı bir topic olacak şekilde","Sunucu sayısı kadar, eşit bölünerek"],e:"Aynı anlam ve şemadaki olaylar bir topic'tedir. Partition sayısını ise hedef hız ve paralel consumer sayısı belirler."},
+{q:"Kafka'da bir müşterinin mesajları sırayla işlenmeli. Ne yaparsın?",a:["Mesaj key'i olarak müşteri id'sini verirsin","Consumer sayısını partition sayısından fazla yaparsın","Mesajlara tarih ekler, topic'e güvenirsin","Her mesajı bütün partition'lara yazarsın"],e:"Sıra yalnızca partition içinde garantidir. Aynı key aynı partition'a gider (partition sayısı değişmedikçe)."},
+{q:"NoSQL'de ACID nasıl sağlanır?",a:["Birlikte değişen veriyi tek dokümanda tut, gerekirse transaction aç","Hiçbir şekilde sağlanamaz, ilişkisel veritabanı şarttır","Her yazmayı bütün replica'lara aynı anda gönderip onay beklemeyerek","Replica sayısını tek sayıda tutarak"],e:"MongoDB'de tek doküman yazımı atomiktir, 4.0'dan beri çok dokümanlı transaction da var. Servisler arasında ise Saga ve outbox pattern konuşulur."},
+{q:"Eventual consistency ne demek?",a:["Yeni yazma olmazsa kopyalar bir süre sonra aynı değere ulaşır","Her okuma en son yazılan değeri kesin görür","Bütün kopyalar aynı anda güncellenir, okuma o sırada bekletilir","Hatalı yazmalar otomatik geri alınır"],e:"Beğeni sayısı için uygun, hesap bakiyesi için risklidir. CAP: ağ bölünmesinde tutarlılık ile erişilebilirlik arasında seçim yaparsın."},
+{q:"Son kalan konser biletine binlerce kişi aynı anda basıyor. Çakışma çok sık. Hangi kilit?",a:["Pessimistic: satırı SELECT ... FOR UPDATE ile kilitle","Optimistic: @Version ekle, çakışma olunca hata zaten hiç oluşmaz","Kilit gerekmez, son yazan kazansın","Sadece Java'da synchronized kullan"],e:"Çakışma seyrekse optimistic iyidir; sıksa sürekli hata ve tekrar deneme üretir. synchronized tek JVM'i korur, uygulama birden çok kopyaysa yetmez."},
+{q:"\"Şifremi unuttum\" token'ı veritabanında nasıl saklanmalı?",a:["Hash'li, kısa süreli ve tek kullanımlık","Düz metin, kullanıcı tekrar istesin diye","Kullanıcının eski şifresiyle birlikte","Süresiz, her seferinde aynı token"],e:"Veritabanı sızarsa düz token ile hesap ele geçirilir. Token'ı şifre gibi düşün."},
+{q:"\"Şifremi unuttum\"a kayıtlı olmayan e-posta yazıldı. Ne dersin?",a:["\"Kayıtlıysa bağlantı gönderdik\", her durumda aynı mesaj","\"Bu e-posta sistemde kayıtlı değil\"","404 dönüp kayıt sayfasına yönlendiririm","Yine de o adrese şifre sıfırlama bağlantısı atarım"],e:"Farklı mesaj verirsen saldırgan kimin üye olduğunu öğrenir (user enumeration). İstek sayısını da sınırla."},
+{q:"QR ile ATM'den para çekerken QR'ın içinde ne olmalı?",a:["ATM kimliği ve tek kullanımlık, kısa ömürlü oturum kodu","Müşterinin kart numarası ve şifresi","Müşterinin adı, güncel bakiyesi ve günlük çekim limiti","ATM'nin yönetici şifresi"],e:"Telefon bu kodu bankaya yollar, banka da doğru ATM ile giriş yapmış müşteriyi eşler. Kısa ömür, QR'ın fotoğrafının sonradan kullanılmasını önler."},
+{t:"bug",q:"Güvenlik testi bu şifre sıfırlamadan geçmedi. Hangi satır?",c:`Kisi k = repo.emaileGoreBul(email);
+String token = "" + new Random().nextInt(9999);
+repo.tokenKaydet(k.id(), hash(token), DK_15);
+mail.gonder(email, baglanti(token));`,n:1,e:"10 bin ihtimal saniyeler içinde denenir, Random da tahmin edilebilir. SecureRandom ile en az 128 bit üret."},
+{t:"bug",q:"Uygulama çökünce ödeme mesajları kayboluyor. Suçlu satır?",c:`var kayitlar = consumer.poll(Duration.ofSeconds(1));
+consumer.commitSync();
+for (var k : kayitlar) {
+    odemeyiIsle(k.value());
+}`,n:1,e:"Offset işlemeden önce commit edildi: çökersen mesajlar okunmuş sayılır. İşledikten sonra commit et. Mesaj iki kez gelebileceği için işlemi idempotent yap."},
+{t:"sort",q:"Hangi teknolojiyi anlatıyor?",b:["REST","gRPC","Kafka"],i:[["GET /users/5",0],[".proto sözleşmesi",1],["Consumer group",2],["Tarayıcıdan kolay çağrı",0],["İkili Protobuf verisi",1],["Olayı birçok servise yayma",2],["201 Created",0],["İki yönlü streaming",1],["Eski mesajları tekrar okuma",2]],e:"REST ve gRPC'de çağıran cevap bekler. Kafka'da üretici mesajı bırakır, kimin ne zaman okuduğunu bilmez."},
+{t:"order",q:"Şifremi unuttum nasıl çalışır?",s:["Kullanıcı e-postasını yazar","Sunucu rastgele, tek kullanımlık token üretir","Token'ın hash'i son kullanma tarihiyle kaydedilir","Token'lı bağlantı e-postayla gider","Kullanıcı bağlantıdan yeni şifresini yollar","Token'ın hash'i ve süresi kontrol edilir","Yeni şifre hash'lenir, token ve oturumlar iptal edilir"],e:"Şifre için BCrypt veya Argon2 kullan. Eski şifre asla e-postayla gönderilmez; gönderilebiliyorsa düz metin saklanıyordur."},
+{t:"order",q:"QR ile ATM'den para çekme nasıl çalışır?",s:["ATM, kimliği ve tek kullanımlık kodla QR gösterir","Mobil uygulama QR'ı okur","Uygulama kodu müşterinin oturumuyla bankaya yollar","Banka ATM ile müşteriyi eşler","Müşteri tutarı girip onaylar","Banka limiti ve bakiyeyi kontrol eder","Banka ATM'ye \"parayı ver\" komutu yollar"],e:"Bu tipik bir tasarım, bankadan bankaya değişir. Artı puan: ATM parayı veremezse işlem geri alınır, aynı istek iki kez gelirse para bir kez çekilir."}
 ]}
 ];
 const FINAL = { k:"final", ad:"Son mülakat", boss:"CTO Cengiz", laf:"Demek buraya kadar indin. Kendinden bahset biraz...", son:"İşe alındın. Pazartesi başlıyorsun.", renk:"#7d2c48", soru:[] };
@@ -477,6 +554,8 @@ thread: () => svg(`<path d="M40 186v-46q0-30 60-30t60 30v46z" fill="#5fa8d3" ${S
 modern: () => svg(`<path d="M80 164v22H62M120 164v22h18" ${S5} stroke-width="9"/><circle cx="100" cy="94" r="80" fill="#33213d" ${S5}/><circle cx="100" cy="94" r="66" stroke="#5d4769" stroke-width="3"/><circle cx="100" cy="94" r="56" stroke="#5d4769" stroke-width="3"/><path d="M58 30q-34 22-34 64" stroke="#8f77a0" stroke-width="7" stroke-linecap="round"/><circle cx="100" cy="94" r="46" fill="#ff9a62" ${S5}/><path d="M50 78h100v8q-4 22-26 22-18 0-22-16h-4q-4 16-22 16-22 0-26-22z" fill="${I}"/><path d="M62 86h18M112 86h18" stroke="#fff" stroke-width="5" stroke-linecap="round"/>${agiz(100, 116, 16, 8)}`),
 spring: () => svg(`<path d="M100 184V110" stroke="${I}" stroke-width="18"/><path d="M100 184V110" stroke="#3f9c4c" stroke-width="9"/><path d="M96 160Q52 160 40 128q44-6 56 32zM104 168q44 0 56-32-44-6-56 32z" fill="#5fbf5f" ${S5}/>${[0,1,2,3,4,5,6,7].map(i => `<ellipse cx="100" cy="30" rx="19" ry="27" fill="${i % 2 ? "#ffd46b" : "#ffe9a8"}" ${S5} transform="rotate(${i * 45} 100 78)"/>`).join("")}<circle cx="100" cy="78" r="38" fill="#a35a2c" ${S5}/>${kas(100, 62, 30)}${goz(100, 72, 32, 11)}${agiz(100, 90, 17, 10)}`),
 veri: () => svg(`<path d="M38 44v124q0 20 62 20t62-20V44z" fill="#4fb3a5" ${S5}/><path d="M124 60q36-4 36-14v120q0 14-36 18z" fill="#2f8478"/><ellipse cx="100" cy="44" rx="62" ry="22" fill="#a6e6d8" ${S5}/><path d="M38 88q0 20 62 20t62-20M38 140q0 20 62 20t62-20" ${S5}/>${kas(98, 76, 40)}${goz(98, 86, 44, 15)}${agiz(98, 120, 26, 12)}<text x="98" y="52" font-family="monospace" font-weight="700" font-size="22" text-anchor="middle" fill="${I}">N+1</text>`),
+canli: () => svg(`<path d="M30 186V40q0-20 20-20h100q20 0 20 20v146z" fill="#d9b36a" ${S5}/><path d="M46 172V48q0-12 12-12h84q12 0 12 12v124z" fill="#bfe9ee" ${S5}/><path d="M100 38h42q10 0 10 10v122h-52z" fill="#8fcbd6"/><path d="M58 66l22-24M58 90l40-44" stroke="#fff" stroke-width="7" stroke-linecap="round"/><circle cx="100" cy="24" r="13" fill="#c4283c" ${S5}/>${kas(100, 86, 46)}${goz(100, 98, 48, 16, 4)}${agiz(100, 122, 22, 10)}<text x="100" y="164" font-family="monospace" font-weight="700" font-size="22" text-anchor="middle" fill="${I}">ADA</text>`),
+sistem: () => svg(`<path d="M52 104L18 84M48 130H12M54 154l-32 24M148 104l34-20M152 130h36M146 154l32 24" ${S5} stroke-width="9"/><path d="M82 34Q74 8 50 10M118 34q8-26 32-24" ${S5} stroke-width="7"/><ellipse cx="100" cy="130" rx="54" ry="56" fill="#8a5a34" ${S5}/><path d="M112 78q40 10 40 52 0 44-42 54 26-50 2-106z" fill="#653d20"/><path d="M100 84v102" ${S5}/><path d="M66 112v44M80 106v60" stroke="#c08a57" stroke-width="7" stroke-linecap="round"/><ellipse cx="100" cy="64" rx="48" ry="38" fill="#a9713f" ${S5}/>${goz(100, 56, 42, 15)}<path d="M56 38q44-26 88 0" stroke="${I}" stroke-width="10" stroke-linecap="round"/>${agiz(100, 78, 20, 9)}`),
 final: () => svg(`<path d="M44 60Q20 40 18 8q34 8 46 34M156 60q24-20 26-52-34 8-46 34" fill="#ffd46b" ${S5}/><path d="M24 188q0-62 76-62t76 62z" fill="#232c4d" ${S5}/><path d="M78 128l22 34 22-34z" fill="#fff"/><path d="M94 138h12l6 34-12 14-12-14z" fill="#c4283c" stroke="${I}" stroke-width="3"/><path d="M48 76q0-46 52-46t52 46q0 62-52 66-52-4-52-66z" fill="#c4384a" ${S5}/><path d="M126 38q24 12 24 40 0 48-34 58 22-48 10-98z" fill="#8f2236"/>${kas(100, 68, 42)}${goz(100, 80, 44, 14)}${agiz(100, 110, 32, 14)}<path d="M50 80h14M136 80h14" stroke="${I}" stroke-width="4"/>`)
 };
 const fincan = `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M23 12q7 0 6 6t-8 5" stroke="#2b1230" stroke-width="3" fill="none"/><path d="M4 9h20l-2 16q0 3-4 3h-8q-4 0-4-3z" fill="#fff1d6" stroke="#2b1230" stroke-width="2.5"/><path d="M5 10h18l-.6 5H5.700z" fill="#c4283c"/></svg>`;
@@ -526,9 +605,9 @@ function ev() {
   $("#ev").innerHTML = `<header class="yer">${manzara}
   <div class="ust"><b>${u.ad}</b><div class="xp" title="${u.kalan}"><i style="width:${u.y}%"></i></div><span><strong>${K.para}</strong> çekirdek</span>
   <div class="sag"><button data-is="deste">Deste ${kart}/${top}</button><button data-is="ayar">Ayarlar</button></div></div>
-  <div class="baslik"><h1>Java Zindanı</h1><p>Kahvecinin altında 11 oda var. Her odada mülakat sorusu soran bir boss bekliyor.</p>
+  <div class="baslik"><h1>Java Zindanı</h1><p>Kahvecinin altında ${KAT.length} oda var. Her odada mülakat sorusu soran bir boss bekliyor.</p>
   <div class="dizi"><button class="ana" data-kat="${s}">${K.xp ? `Devam et: ${KAT[s].boss}` : "Zindana in"}</button>
-  ${z ? `<button data-is="zombi">Zombi avı (${z})</button>` : ""}</div></div></header>
+  <button data-is="prova">Mülakat provası</button>${z ? `<button data-is="zombi">Zombi avı (${z})</button>` : ""}</div></div></header>
   ${KAT.map((o, i) => { const a = acikMi(i), n = o.soru.filter(q => K.kart[q.id]).length, b = o.k in K.yildiz;
     return `<section class="oda ${a ? "" : "kilit"}" style="--r:${o.renk}"><div class="kuyu">${i === s ? `<div class="asansor">${kahraman()}</div>` : `<span class="sayi">${i + 1}</span>`}</div>
     <div class="yazi"><h2>${o.ad}</h2><p>${o.boss}: "${b ? o.son : o.laf}"</p><div class="bilgi">${yildizlar(K.yildiz[o.k] || 0)}<span>${o.soru.length ? `${n}/${o.soru.length} kart` : "Bütün odalardan karışık"}</span></div>
@@ -538,19 +617,29 @@ function ev() {
 
 /* ---------- savaş ---------- */
 let B = null;
+/* Mülakat provası: adayların anlattığı gerçek süreç. Üç aşama, her soru bir kez. */
+const ASAMA = ["Core Java testi", "Live coding", "Teknik mülakat"];
+const KLASIK = ["jvm12", "jvm13", "thread13", "modern13", "modern14", "spring7", "spring12", "spring15", "veri0", "veri1", "veri4", "oop16", "oop17"];
+const provaSira = () => { const al = (l, n) => kar(l).slice(0, n), oda = k => ODALAR.find(o => o.k === k).soru, h = [
+  al(ODALAR.slice(0, 5).flatMap(o => o.soru).filter(q => q.t !== "order"), 6),
+  [...al(oda("canli").filter(q => q.kod), 2), ...al(oda("canli").filter(q => !q.kod), 3)],
+  [...al(oda("sistem"), 5), ...al(KLASIK.map(id => HEPSI[id]), 3)]];
+  return h.flatMap((l, i) => l.map(q => ({ q, i }))); };
+const cokCan = () => B.mod === "zombi" || B.mod === "prova" ? 5 : 3;
 const siraKur = o => {
   const t = q => K.zombi[q.id] ? 0 : K.kart[q.id] ? 2 : 1;
-  const l = kar(o.soru).sort((a, b) => t(a) - t(b)), ozel = l.filter(q => q.t === "sort" || q.t === "order"), d = l.filter(q => !ozel.includes(q));
-  d.splice(2, 0, ozel.find(q => q.t === "sort")); d.splice(5, 0, ozel.find(q => q.t === "order"));
+  const l = kar(o.soru).sort((a, b) => t(a) - t(b)), ozel = ["sort", "order"].map(x => l.find(q => q.t === x)), d = l.filter(q => !ozel.includes(q));
+  d.splice(2, 0, ozel[0]); d.splice(5, 0, ozel[1]);
   d.splice(4, 0, ...kar(Object.keys(K.zombi)).map(id => HEPSI[id]).filter(q => q && q.oda !== o).slice(0, 2));
   return d;
 };
 const karisik = () => { const h = kar(Object.values(HEPSI)); return h.sort((a, b) => !!K.zombi[b.id] - !!K.zombi[a.id]); };
 function basla(mod, i = 0) {
-  const o = mod === "kat" ? KAT[i] : mod === "zombi" ? { ...ODALAR[0], renk: "#3f6b45", laf: "Yanlış bildiklerin... mezardan döndü!", son: "Bu sefer... gerçekten öldük.", boss: "Zombi sürüsü" } : { ...KAT[10], laf: "Bakalım kaç soru dayanacaksın.", boss: "CTO Cengiz" };
-  const sira = mod === "zombi" ? kar(Object.keys(K.zombi)).map(id => HEPSI[id]).filter(Boolean) : mod === "sonsuz" ? kar(Object.values(HEPSI)) : o.k === "final" ? karisik() : siraKur(o);
-  const hp = mod === "zombi" ? sira.length * 10 : o.k === "final" ? 260 : 150;
-  B = { mod, o, i, sira, hp, max: hp, can: mod === "zombi" ? 5 : 3, kombo: 0, enKombo: 0, skor: 0, kayip: 0, hata: [], t0: K.xp };
+  const o = mod === "kat" ? KAT[i] : mod === "zombi" ? { ...ODALAR[0], renk: "#3f6b45", laf: "Yanlış bildiklerin... mezardan döndü!", son: "Bu sefer... gerçekten öldük.", boss: "Zombi sürüsü" } : { ...FINAL, laf: mod === "prova" ? "Üç aşama, beş can. Hazırsan başlıyoruz." : "Bakalım kaç soru dayanacaksın.", son: "Teklifimizi e-postayla yolluyoruz." };
+  const prova = mod === "prova" ? provaSira() : null;
+  const sira = prova ? prova.map(x => x.q) : mod === "zombi" ? kar(Object.keys(K.zombi)).map(id => HEPSI[id]).filter(Boolean) : mod === "sonsuz" ? kar(Object.values(HEPSI)) : o.k === "final" ? karisik() : siraKur(o);
+  const hp = prova || mod === "zombi" ? sira.length * 10 : o.k === "final" ? 260 : 150;
+  B = { mod, o, i, sira, hp, max: hp, can: prova || mod === "zombi" ? 5 : 3, asama: prova && new Map(prova.map(x => [x.q, x.i])), kombo: 0, enKombo: 0, skor: 0, kayip: 0, hata: [], t0: K.xp };
   $("#ev").hidden = true; document.body.style.overflow = "hidden";
   const e = $("#savas"); e.hidden = false; e.style.setProperty("--r", o.renk);
   e.innerHTML = `<div class="sahne"><div class="kemer"></div><div class="zemin"></div><div class="gost"><button data-is="kac">Kaç</button><div class="canlar"></div><div class="hp"></div></div>
@@ -558,7 +647,7 @@ function basla(mod, i = 0) {
   durum(); sonraki();
 }
 function durum() {
-  $(".canlar").innerHTML = Array.from({ length: Math.max(3, B.can, B.mod === "zombi" ? 5 : 3) }, (_, i) => `<span class="${i < B.can ? "" : "bos"}">${fincan}</span>`).join("");
+  $(".canlar").innerHTML = Array.from({ length: cokCan() }, (_, i) => `<span class="${i < B.can ? "" : "bos"}">${fincan}</span>`).join("");
   $(".canlar").setAttribute("role", "img"); $(".canlar").setAttribute("aria-label", `${B.can} can`);
   $(".hp").innerHTML = B.mod === "sonsuz" ? `Skor ${B.skor}` : `${B.o.boss}<div><i style="width:${Math.max(0, B.hp) / B.max * 100}%"></i></div>`;
   $(".kombo").textContent = B.kombo > 1 ? `Kombo x${B.kombo}` : "";
@@ -586,13 +675,14 @@ function sureBaslat(sn) {
     i.style.transform = `scaleX(${o})`; i.classList.toggle("az", o < .25); if (kalan <= 0) return bitir(false, "Süre doldu!"); saat = requestAnimationFrame(f); };
   saat = requestAnimationFrame(f);
 }
-const TUR = { bug: "Hata avı: suçlu satıra dokun", sort: "Yağmur: düşeni doğru kovaya at", order: "Sıraya diz: ilk adımdan başla" };
+const TUR = { bug: "Hata avı: suçlu satıra dokun", sort: "Yağmur: düşeni doğru kovaya at", order: "Sıraya diz: ilk adımdan başla", kod: "Live coding: ilk satırdan başlayıp kodu kur" };
 function sonraki() {
-  if (!B.sira.length) { if (B.mod === "zombi") return zafer(); B.sira = B.o.soru.length ? siraKur(B.o) : kar(Object.values(HEPSI)); }
+  if (!B.sira.length) { if (B.mod === "zombi" || B.mod === "prova") return zafer(); B.sira = B.o.soru.length ? siraKur(B.o) : kar(Object.values(HEPSI)); }
   const q = B.q = B.sira.shift(); B.bitti = false; B.don = false;
   const hiz = B.mod === "sonsuz" ? Math.max(.5, 1 - B.skor * .02) : 1;
+  const as = B.asama?.get(q); if (as > (B.as ?? 0)) { laf(["", "Testi geçtin. Şimdi kamerayı aç, kod yazacağız.", "Son aşama: ekiple teknik mülakat."][as]); SES.zafer(); } if (B.asama) B.as = as;
   const alan = $("#alan"); $(".panel").scrollTop = 0;
-  alan.innerHTML = `<p class="tur">${K.zombi[q.id] ? "Zombi soru, geri döndü! " : ""}${TUR[q.t] || (q.oda !== B.o ? q.oda.ad : "")}</p><h2 class="soru" tabindex="-1">${metin(q.q)}</h2><div id="oyun"></div><div class="guc">
+  alan.innerHTML = `<p class="tur">${B.asama ? `Aşama ${as + 1}/3, ${ASAMA[as]}. ` : ""}${K.zombi[q.id] ? "Zombi soru, geri döndü! " : ""}${TUR[q.kod ? "kod" : q.t] || (q.oda !== B.o ? q.oda.ad : "")}</p><h2 class="soru" tabindex="-1">${metin(q.q)}</h2><div id="oyun"></div><div class="guc">
   <button data-guc="kahve" title="Bir can kazandırır">Kahve iç, +1 can (60)</button>${q.t ? "" : `<button data-guc="yari" title="İki yanlış şıkkı siler">Yarıla (30)</button>`}${K.sakin || q.t === "sort" || q.t === "order" ? "" : `<button data-guc="don" title="Bu soruda süreyi durdurur">Süreyi dondur (20)</button>`}<span>Çekirdek: <strong id="para"></strong></span></div><div id="cevap" aria-live="polite"></div>`;
   gucler(); $(".soru").focus({ preventScroll: true });
   const y = $("#oyun");
@@ -600,7 +690,7 @@ function sonraki() {
   else if (q.t === "bug") { y.innerHTML = `<pre>${q.c.split("\n").map((l, i) => `<button class="s" data-satir="${i}">${boya(l)}</button>`).join("")}</pre>`; sureBaslat(55 * hiz); }
   else { dur(); $(".sure i").style.transform = "scaleX(1)"; $(".sure i").className = ""; q.t === "sort" ? yagmur(q, y, hiz) : sirala(q, y); }
 }
-function gucler() { $("#para").textContent = K.para; for (const [g, f] of [["kahve", 60], ["yari", 30], ["don", 20]]) { const b = $(`[data-guc=${g}]`); if (b) b.disabled = B.bitti || b.dataset.ok || K.para < f || (g === "kahve" && B.can >= (B.mod === "zombi" ? 5 : 3)); } }
+function gucler() { $("#para").textContent = K.para; for (const [g, f] of [["kahve", 60], ["yari", 30], ["don", 20]]) { const b = $(`[data-guc=${g}]`); if (b) b.disabled = B.bitti || b.dataset.ok || K.para < f || (g === "kahve" && B.can >= cokCan()); } }
 function guc(g) {
   if (B.bitti) return; K.para -= { kahve: 60, yari: 30, don: 20 }[g]; SES.tik();
   if (g === "kahve") { B.can++; durum(); }
@@ -623,7 +713,7 @@ function yagmur(q, y, hiz) {
 }
 function sirala(q, y) {
   let n = 0, yanlis = 0, karma; const b = B; do karma = kar(q.s); while (karma.every((s, i) => s === q.s[i]));
-  y.innerHTML = `<div class="adimlar">${karma.map(s => `<button class="adim" data-adim="${q.s.indexOf(s)}"><b></b><span>${metin(s)}</span></button>`).join("")}</div>`;
+  y.innerHTML = `<div class="adimlar">${karma.map(s => `<button class="adim${q.kod ? " k" : ""}" data-adim="${q.s.indexOf(s)}"><b></b><span>${metin(s)}</span></button>`).join("")}</div>`;
   B.adim = e => { if (b.bitti) return; if (+e.dataset.adim === n) { e.classList.add("dogru"); e.disabled = true; $("b", e).textContent = ++n; SES.dogru(n); if (n === q.s.length) bitir(yanlis <= 2, yanlis ? `${yanlis} yanlış dokunuş` : "Kusursuz sıra", 18 - yanlis * 3); }
     else { yanlis++; SES.yanlis(); e.classList.add("yanlis"); setTimeout(() => e.classList.remove("yanlis"), 450); if (yanlis > 2) bitir(false, "Üç yanlış dokunuş"); } };
 }
@@ -637,13 +727,13 @@ function bitir(ok, not = "", hasar) {
   let ek = "";
   if (ok) {
     B.kombo++; B.enKombo = Math.max(B.enKombo, B.kombo); B.skor++;
-    const d = B.mod === "zombi" ? 10 : Math.round((hasar ?? (q.t === "bug" ? 16 : 11)) + Math.min(B.kombo - 1, 5) * 1.5), p = 8 + Math.min(B.kombo, 6) * 2;
+    const d = B.mod === "zombi" || B.mod === "prova" ? 10 : Math.round((hasar ?? (q.t === "bug" ? 16 : 11)) + Math.min(B.kombo - 1, 5) * 1.5), p = 8 + Math.min(B.kombo, 6) * 2;
     B.hp -= d; K.para += p; K.xp += 10 + B.kombo; ek = `+${p} çekirdek`;
     if (K.zombi[q.id]) { delete K.zombi[q.id]; ek += ", zombi öldü"; }
     if (!K.kart[q.id]) { K.kart[q.id] = 1; ek += ", yeni kart destede"; }
     vur(d); SES.dogru(B.kombo); if (B.kombo % 3 === 0) laf("Dur, yavaş! Kim öğretti sana bunları?");
   } else {
-    B.kombo = 0; B.can--; B.kayip++; K.zombi[q.id] = 1; if (!B.hata.includes(q)) B.hata.push(q); if (B.mod !== "sonsuz") B.sira.splice(3, 0, q); if (B.mod === "zombi" && B.sira.indexOf(q) < 0) B.sira.push(q);
+    B.kombo = 0; B.can--; B.kayip++; K.zombi[q.id] = 1; if (!B.hata.includes(q)) B.hata.push(q); if (B.mod === "prova") B.hp -= 10; else if (B.mod !== "sonsuz") B.sira.splice(3, 0, q); if (B.mod === "zombi" && B.sira.indexOf(q) < 0) B.sira.push(q);
     yara(); SES.yanlis(); laf(kar(["Sizi arayacağız... ya da aramayacağız.", "CV'nde Java yazıyordu, değil mi?", "Bu soruyu yine soracağım!"])[0]);
   }
   kaydet(); durum(); gucler();
@@ -657,15 +747,15 @@ function zafer() {
   const y = B.kayip === 0 ? 3 : B.kayip === 1 ? 2 : 1, oda = B.mod === "kat"; let bonus = 0;
   if (oda) { bonus = y * 20; K.para += bonus; K.xp += 50; K.yildiz[B.o.k] = Math.max(y, K.yildiz[B.o.k] || 0); kaydet(); }
   const s = B.i + 1 < KAT.length, kalan = B.o.soru?.filter(q => !K.kart[q.id]).length;
-  $("#alan").innerHTML = `<div class="son"><h2>${B.o.k === "final" && oda ? "İşe alındın!" : `${B.o.boss} yenildi!`}</h2>${oda ? yildizlar(y) : ""}<p>+${K.xp - B.t0} XP, en uzun kombo ${B.enKombo}${bonus ? `, +${bonus} çekirdek` : ""}. ${oda && kalan ? `Bu odada toplanmamış ${kalan} kart kaldı.` : ""}</p>
-  <div class="dizi">${oda && s ? `<button class="ana" data-kat="${B.i + 1}">Aşağı in: ${KAT[B.i + 1].boss}</button>` : ""}${oda ? `<button data-kat="${B.i}">Tekrar dövüş</button>` : ""}<button data-is="ev">Haritaya dön</button></div>${hataListe()}</div>`;
+  $("#alan").innerHTML = `<div class="son"><h2>${B.o.k === "final" && oda ? "İşe alındın!" : B.mod === "prova" ? "Teklif geldi!" : `${B.o.boss} yenildi!`}</h2>${oda ? yildizlar(y) : ""}<p>+${K.xp - B.t0} XP, en uzun kombo ${B.enKombo}${bonus ? `, +${bonus} çekirdek` : ""}. ${oda && kalan ? `Bu odada toplanmamış ${kalan} kart kaldı.` : ""}</p>
+  <div class="dizi">${oda && s ? `<button class="ana" data-kat="${B.i + 1}">Aşağı in: ${KAT[B.i + 1].boss}</button>` : ""}${oda ? `<button data-kat="${B.i}">Tekrar dövüş</button>` : ""}${B.mod === "prova" ? `<button class="ana" data-is="prova">Yeni prova</button>` : ""}<button data-is="ev">Haritaya dön</button></div>${hataListe()}</div>`;
   $(".son button").focus({ preventScroll: true }); $(".panel").scrollTop = 0;
 }
 function yenilgi() {
   B.kapandi = true; dur(); SES.olum(); const sz = B.mod === "sonsuz", yeni = sz && B.skor > K.rekor; if (yeni) { K.rekor = B.skor; kaydet(); }
   laf("Kahven soğudu."); $(".ben").style.cssText = "transform:rotate(-85deg);transition:transform .6s";
-  $("#alan").innerHTML = `<div class="son"><h2>${sz ? `${B.skor} soru dayandın` : "Kahven döküldü"}</h2><p>${sz ? (yeni ? "Yeni rekor!" : `Rekorun: ${K.rekor}.`) : `${B.o.boss} %${Math.max(1, Math.round(B.hp / B.max * 100))} canla kurtuldu.`} Yanlışların zombi oldu, aynı sorular geri gelecek. Topladığın kartlar ve XP sende kaldı.</p>
-  <div class="dizi"><button class="ana" data-is="${sz ? "sonsuz" : B.mod === "zombi" ? "zombi" : ""}" ${B.mod === "kat" ? `data-kat="${B.i}"` : ""}>Rövanş</button><button data-is="ev">Haritaya dön</button></div>${hataListe()}</div>`;
+  $("#alan").innerHTML = `<div class="son"><h2>${sz ? `${B.skor} soru dayandın` : "Kahven döküldü"}</h2><p>${sz ? (yeni ? "Yeni rekor!" : `Rekorun: ${K.rekor}.`) : B.mod === "prova" ? `${B.as + 1}. aşamada, ${ASAMA[B.as]} sırasında elendin.` : `${B.o.boss} %${Math.max(1, Math.round(B.hp / B.max * 100))} canla kurtuldu.`} Yanlışların zombi oldu, aynı sorular geri gelecek. Topladığın kartlar ve XP sende kaldı.</p>
+  <div class="dizi"><button class="ana" data-is="${B.mod === "kat" ? "" : B.mod}" ${B.mod === "kat" ? `data-kat="${B.i}"` : ""}>Rövanş</button><button data-is="ev">Haritaya dön</button></div>${hataListe()}</div>`;
   $(".son button").focus({ preventScroll: true }); $(".panel").scrollTop = 0;
 }
 
@@ -673,10 +763,10 @@ function yenilgi() {
 const P = $("#pencere");
 const pencere = (b, h) => { P.innerHTML = `<div class="dbas"><h2>${b}</h2><button data-is="kapat">Kapat</button></div><div class="dic">${h}</div>`; if (!P.open) P.showModal(); P.scrollTop = 0; };
 const deste = () => pencere("Kart desten", `<p>Doğru bildiğin her soru karta dönüşür. Mülakattan önce soruyu oku, sesli cevapla, sonra kartı aç.</p>` + ODALAR.map(o => { const v = o.soru.filter(q => K.kart[q.id]), n = o.soru.length - v.length;
-  return `<h3>${o.ad} (${v.length}/${o.soru.length})</h3>${v.map(q => `<details><summary>${metin(q.q)}</summary>${kod(q.c)}<p>${q.a ? `<strong>${metin(q.a[0])}.</strong> ` : ""}${q.s ? q.s.map((s, i) => `${i + 1}. ${metin(s)}`).join("<br>") + "<br>" : ""}${q.i ? q.b.map((k, j) => `<strong>${kac(k)}:</strong> ${q.i.filter(x => x[1] === j).map(x => kac(x[0])).join(", ")}`).join("<br>") + "<br>" : ""}${metin(q.e)}</p></details>`).join("")}${n ? `<p class="kapali">${n} kart hâlâ ${o.boss} tarafından saklanıyor.</p>` : ""}`; }).join(""));
+  return `<h3>${o.ad} (${v.length}/${o.soru.length})</h3>${v.map(q => `<details><summary>${metin(q.q)}</summary>${kod(q.c)}<p>${q.a ? `<strong>${metin(q.a[0])}.</strong> ` : ""}${q.s ? q.kod ? kod(q.s.join("\n")) : q.s.map((s, i) => `${i + 1}. ${metin(s)}`).join("<br>") + "<br>" : ""}${q.i ? q.b.map((k, j) => `<strong>${kac(k)}:</strong> ${q.i.filter(x => x[1] === j).map(x => kac(x[0])).join(", ")}`).join("<br>") + "<br>" : ""}${metin(q.e)}</p></details>`).join("")}${n ? `<p class="kapali">${n} kart hâlâ ${o.boss} tarafından saklanıyor.</p>` : ""}`; }).join(""));
 const ayar = () => pencere("Ayarlar", `${[["sakin", "Sakin mod: süre ve düşme yok"], ["sessiz", "Sesi kapat"], ["acik", "Bütün odaları aç (mülakatım yakın)"]].map(([k, t]) => `<label><input type="checkbox" id="a-${k}" data-ayar="${k}" ${K[k] ? "checked" : ""}>${t}</label>`).join("")}
 <p>Klavye: 1-4 ile cevapla, Enter ile devam et. İlerlemen bu tarayıcıda saklanır.</p><div><button data-is="sil">İlerlemeyi sıfırla</button></div>`);
-const ISLER = { deste, ayar, devam, ev: () => { B = null; dur(); ev(); }, kac: () => { B = null; dur(); ev(); }, kapat: () => P.close(), sonsuz: () => basla("sonsuz"), zombi: () => Object.keys(K.zombi).length ? basla("zombi") : ev(),
+const ISLER = { deste, ayar, devam, ev: () => { B = null; dur(); ev(); }, kac: () => { B = null; dur(); ev(); }, kapat: () => P.close(), sonsuz: () => basla("sonsuz"), prova: () => basla("prova"), zombi: () => Object.keys(K.zombi).length ? basla("zombi") : ev(),
   sil: () => pencere("Emin misin?", `<p>Kartların, yıldızların ve XP'n silinecek. Geri alınamaz.</p><div class="dizi"><button data-is="silevet">Evet, sıfırla</button><button data-is="ayar">Vazgeç</button></div>`),
   silevet: () => { K = { ...K, xp: 0, para: 60, yildiz: {}, kart: {}, zombi: {}, rekor: 0 }; kaydet(); P.close(); ev(); } };
 addEventListener("click", e => {
