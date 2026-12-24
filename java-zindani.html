@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Java Zindanı</title>
+<meta name="claude:search" content="Java Zindanı, Java mülakat sorularını savaşarak çözdüğün Türkçe bir tarayıcı oyunu. Kahve fincanı kahramanla on bir odalı zindana iner, her odada bir boss ile soru, hata avı, kova yağmuru ve sıralama oynarsın. Renkli, çizgi film tarzı; java interview quiz game, RPG, flashcard destesi.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=JetBrains+Mono:wght@500;700&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light;--ink:#2b1230;--krem:#fff1d6;--kagit:#fffaf0;--gok:#ff9a62;--gunes:#ffd46b;--teal:#0e7c74;--kirmizi:#c4283c;--yesil:#1c7a3e}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:#3a1c3d;color:var(--ink);font:500 16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.sayi{font-family:"Baloo 2",Nunito,sans-serif;font-weight:800;line-height:1.05;margin:0}
+p{margin:0}
+button{font:800 16px/1.2 Nunito,system-ui,sans-serif;color:var(--ink);min-height:44px;border:3px solid var(--ink);border-radius:14px;background:var(--kagit);padding:8px 16px;cursor:pointer;box-shadow:0 4px 0 var(--ink);touch-action:manipulation}
+button:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+button:disabled{opacity:.45;cursor:default}
+button.ana{background:var(--gunes);font-size:19px;padding:12px 24px}
+:focus-visible{outline:4px solid #fff;outline-offset:2px;box-shadow:0 0 0 7px var(--ink)}
+svg{display:block}
+
+/* yeryüzü */
+.yer{position:relative;background:linear-gradient(#ff7f5c,#ffc27a);overflow:hidden;min-height:min(560px,88vh);display:flex;flex-direction:column}
+.yer>svg.manzara{position:absolute;inset:auto 0 0 0;width:100%;height:100%}
+.ust{position:relative;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:14px max(16px,4vw)}
+.ust b{font-family:"Baloo 2";font-size:20px}
+.ust .sag{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.xp{width:120px;height:12px;border:3px solid var(--ink);border-radius:9px;background:var(--krem);overflow:hidden}.xp i{display:block;height:100%;background:var(--teal)}
+.baslik{position:relative;padding:12px max(16px,4vw) 0;max-width:560px}
+.baslik h1{font-size:clamp(44px,8vw,68px)}
+.baslik p{font-size:18px;font-weight:700;margin:8px 0 18px;max-width:25em}
+.dizi{display:flex;flex-wrap:wrap;gap:12px}
+
+/* odalar */
+.oda{position:relative;display:grid;grid-template-columns:96px minmax(0,1fr) clamp(120px,24vw,230px);align-items:center;gap:0 clamp(12px,3vw,36px);min-height:200px;background:var(--r);color:#fff;padding-right:max(16px,4vw)}
+.oda::before{content:"";position:absolute;inset:0 0 auto;height:14px;background:radial-gradient(circle at 20px -8px,var(--ink) 19px,transparent 20px) 0 0/40px 14px}
+.kuyu{align-self:stretch;background:var(--ink);position:relative;display:grid;place-items:center}
+.kuyu::before{content:"";position:absolute;inset:0;margin:auto;width:4px;background:#8d6b7c}
+.kuyu .asansor{position:relative;width:84px;border:4px solid var(--gunes);border-radius:10px;background:#5a3560;padding:4px}
+.kuyu .sayi{position:relative;background:var(--ink);font-size:34px;padding:6px}
+.oda .yazi{padding:28px 0 22px;text-shadow:0 1px 2px #0005}
+.oda h2{font-size:clamp(24px,4vw,34px)}
+.oda .yazi p{font-weight:700;margin:4px 0 12px}
+.oda .bilgi{display:flex;gap:6px 14px;flex-wrap:wrap;align-items:center;margin-bottom:12px;font-weight:800}
+.oda .boss{align-self:end;padding-top:18px}
+.oda.kilit .boss{filter:brightness(0);opacity:.45}
+.yildiz{display:inline-flex;gap:2px}.yildiz svg{width:24px}
+.dip{background:var(--ink);color:var(--krem);padding:28px max(16px,4vw) 40px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.dip p{flex:1 1 300px}
+
+/* savaş */
+#savas{position:fixed;inset:0;display:flex;flex-direction:column;background:var(--krem);z-index:5}
+.sahne{position:relative;flex:0 0 clamp(200px,34vh,330px);background:var(--r);overflow:hidden}
+.sahne .zemin{position:absolute;inset:auto 0 0;height:24%;background:var(--ink);opacity:.55}
+.sahne .kemer{position:absolute;inset:0 0 24%;background:radial-gradient(ellipse 60px 90px at 50% 100%,#0003 98%,transparent) 50% 100%/170px 100%}
+.sahne .ben,.sahne .o{position:absolute;bottom:7%;height:62%;aspect-ratio:1}
+.sahne .ben{left:7%;height:50%}.sahne .o{right:6%}
+.sahne svg{width:100%;height:100%;overflow:visible}
+.gost{position:absolute;inset:8px 12px auto;display:flex;gap:10px;align-items:center;color:#fff;z-index:2}
+.gost button{min-height:40px;padding:4px 12px;box-shadow:none}
+.canlar{display:flex}.canlar svg{width:28px;height:28px}.canlar .bos{opacity:.28}
+.hp{margin-left:auto;width:min(44%,340px);text-align:right;font-weight:800;line-height:1.2}
+.hp div{height:16px;border:3px solid var(--ink);border-radius:10px;background:#0006;overflow:hidden}.hp i{display:block;height:100%;background:#ff5c6c;transition:width .4s}
+.laf{position:absolute;right:calc(6% + 24vh);bottom:34%;max-width:min(38%,260px);background:var(--kagit);border-radius:16px 16px 2px 16px;padding:8px 12px;font-weight:800;font-size:15px;line-height:1.25}
+.kombo{position:absolute;left:7%;top:58px;font:800 24px/1 "Baloo 2";color:var(--gunes);-webkit-text-stroke:5px var(--ink);paint-order:stroke fill}
+.ucan{position:absolute;font:800 38px/1 "Baloo 2";color:#fff;-webkit-text-stroke:7px var(--ink);paint-order:stroke fill;z-index:3;pointer-events:none}
+.sure{flex:none;height:8px;background:#e5cfa6}.sure i{display:block;height:100%;width:100%;background:var(--teal);transform-origin:left}.sure i.az{background:var(--kirmizi)}
+.panel{flex:1;overflow-y:auto;padding:14px 16px 24px}
+.panel>div{max-width:860px;margin:auto}
+.tur{font-weight:800;color:#7c2d4f;margin-bottom:4px}
+.soru{font-size:clamp(18px,2.4vw,22px);font-weight:800;line-height:1.3;margin-bottom:12px}
+code,pre{font-variant-ligatures:none}
+code{font-family:"JetBrains Mono",monospace;font-size:.9em;background:#2b123017;border-radius:5px;padding:1px 5px;overflow-wrap:anywhere}
+pre{margin:0 0 12px;background:var(--ink);color:#fbe9d2;border-radius:14px;padding:12px 0;font:500 14.5px/1.55 "JetBrains Mono",monospace;overflow-x:auto}
+pre span.s{display:block;padding:0 16px;white-space:pre;width:max-content;min-width:100%}
+pre em{font-style:normal;color:#ffb27d}pre q{quotes:none;color:#a5dfb3}pre s{text-decoration:none;color:#c4a5bf}
+pre button.s{display:block;width:max-content;min-width:100%;text-align:left;white-space:pre;border:0;border-radius:0;box-shadow:none;background:none;color:inherit;font:inherit;min-height:38px;padding:4px 16px}
+pre button.s:hover:not(:disabled){background:#ffffff1f}pre button.s:disabled{opacity:1}
+pre button.s:focus-visible{outline-color:var(--gunes);outline-offset:-4px;box-shadow:none}
+pre .dogru{background:#1c7a3e!important}pre .yanlis{background:#a11f33!important}
+.siklar{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:12px}
+.siklar button{text-align:left;display:flex;gap:10px;align-items:center;min-height:56px;font-weight:700}
+.siklar button:disabled{opacity:1}.siklar b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:15px}
+.siklar .dogru,.adim.dogru{background:#a9e3b0}.siklar .yanlis,.adim.yanlis{background:#ffb0b0}.siklar .yok{visibility:hidden}
+.guc{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;align-items:center}.guc button{font-size:15px;box-shadow:none;border-width:2px;padding:6px 12px}
+.sonuc{margin-top:14px;border:3px solid var(--ink);border-radius:16px;background:#c9efcd;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.sonuc.kotu{background:#ffd0cb}.sonuc div{flex:1 1 320px}.sonuc h3{font-size:22px;margin-bottom:3px}
+.yagmur{position:relative;height:clamp(110px,20vh,190px);border-radius:14px;background:var(--r);overflow:hidden}
+.damla{position:absolute;left:50%;top:8px;transform:translateX(-50%);background:var(--kagit);border:3px solid var(--ink);border-radius:12px;padding:8px 16px;font:800 17px/1.2 Nunito;text-align:center;max-width:94%}
+.damla.dogru{background:#a9e3b0}.damla.yanlis{background:#ffb0b0}
+.kovalar{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin-top:10px}.kovalar button{border-radius:8px 8px 22px 22px;min-height:68px;padding:6px;background:var(--gunes);overflow-wrap:anywhere}
+.kovalar .dogru{background:#7fd38c}
+.adimlar{display:grid;gap:9px}.adim{text-align:left;display:flex;gap:10px;align-items:center;font-weight:700}.adim:disabled{opacity:1}.adim b{flex:none;width:28px;height:28px;border:2px dashed var(--ink);border-radius:50%;display:grid;place-items:center}
+.son{text-align:center;padding-top:8px}.son h2{font-size:clamp(34px,6vw,52px)}.son .yildiz svg{width:56px}.son .yildiz{margin:10px}.son .dizi{justify-content:center;margin:18px 0}
+.hatalar{text-align:left;display:grid;gap:10px;margin-top:12px;padding:0;list-style:none}.hatalar li{background:var(--kagit);border-radius:12px;padding:10px 14px}
+
+dialog{border:4px solid var(--ink);border-radius:20px;background:var(--krem);color:var(--ink);width:min(900px,calc(100% - 24px));max-height:88vh;padding:0}
+dialog::backdrop{background:#2b1230cc}
+.dbas{position:sticky;top:0;background:var(--gunes);display:flex;gap:12px;align-items:center;padding:12px 18px;border-bottom:4px solid var(--ink)}.dbas h2{font-size:26px;flex:1}
+.dic{padding:16px 18px 22px;display:grid;gap:14px}
+.dic h3{font-size:20px;margin-top:8px}
+details{background:var(--kagit);border-radius:12px;padding:0 14px}summary{cursor:pointer;font-weight:800;padding:11px 0}details pre{margin-top:4px}details p{padding-bottom:12px}
+.kapali{opacity:.7;font-weight:700}
+label{display:flex;gap:12px;align-items:center;font-weight:700;min-height:44px}input[type=checkbox]{width:24px;height:24px;accent-color:var(--teal);flex:none}
+@media(max-width:1000px){.yer{min-height:650px}.yer>svg.manzara{height:350px}}
+@media(max-width:600px){
+ .oda{grid-template-columns:62px minmax(0,1fr) 104px;gap:0 12px;padding-right:10px}.kuyu .asansor{width:56px;border-width:3px;padding:2px}
+ .laf{right:calc(6% + clamp(112px,17.4vh,149px));max-width:126px;font-size:13px;padding:6px 9px;bottom:30%}.sahne .ben{left:2%;height:42%}.panel{padding-top:10px}
+ .sahne{flex-basis:clamp(180px,28vh,240px)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .o.canli svg,.oda:not(.kilit) .boss svg{animation:sallan 2.6s ease-in-out infinite;transform-origin:50% 100%}
+ .ben svg{animation:sallan 1.8s ease-in-out infinite;transform-origin:50% 100%}
+ .asansor{animation:asans 3s ease-in-out infinite}
+}
+@keyframes sallan{50%{transform:scale(1.03,.96)}}
+@keyframes asans{50%{transform:translateY(5px)}}
+</style></head><body>
+<main id="ev"></main>
+<div id="savas" hidden></div>
+<dialog id="pencere"></dialog>
+<script>
+/* SORU BANKASI
+   Çoktan seçmeli: {q, c:kod, a:[DOĞRU, yanlış, yanlış, yanlış], e:açıklama}   (şıklar oyunda karışır)
+   Hata avı:       {t:"bug", q, c:kod, n:hatalı satır (0'dan başlar), e}
+   Yağmur:         {t:"sort", q, b:[kovalar], i:[[metin, kova no], ...], e}
+   Sıralama:       {t:"order", q, s:[doğru sırayla adımlar], e}
+   Yeni soruyu her odanın SONUNA ekle; ilerleme kaydı sıra numarasına bağlı. */
+const ODALAR = [
+{ k:"temel", ad:"Java temelleri", boss:"Null Nuri", laf:"Ben yokum. Ama bana dokunursan patlarsın.", son:"NullPointerException... beni yakaladın.", renk:"#e07a4b", soru:[
+{q:"JDK, JRE ve JVM iç içe nasıl durur?",a:["JDK, JRE'yi; JRE de JVM'i içerir","JVM, JRE'yi; JRE de JDK'yı içerir","JRE, JDK'yı; JDK da JVM'i içerir","Üçü aynı şeyin farklı sürümleridir"],e:"JVM bytecode'u çalıştırır. JRE = JVM + standart kütüphaneler. JDK = JRE + javac gibi geliştirme araçları."},
+{q:"Ekrana ne yazar?",c:`Integer a = 127, b = 127;
+Integer c = 128, d = 128;
+System.out.println((a == b) + " " + (c == d));`,a:["true false","true true","false false","false true"],e:"-128 ile 127 arası Integer'lar önbellekten gelir, yani aynı nesnedir. 128 için iki ayrı nesne oluşur. Wrapper'ları hep `equals` ile karşılaştır."},
+{q:"Ekrana ne yazar?",c:`String s1 = "kahve";
+String s2 = "kahve";
+String s3 = new String("kahve");
+System.out.println((s1 == s2) + " " + (s1 == s3));`,a:["true false","true true","false false","false true"],e:"Literal'ler String pool'daki aynı nesneyi paylaşır. `new` ise heap'te her zaman yeni nesne açar. `==` referansı, `equals` içeriği karşılaştırır."},
+{q:"Ekrana ne yazar?",c:`static void f(List<Integer> l) {
+    l.add(1);
+    l = new ArrayList<>();
+    l.add(2);
+}
+// main içinde
+List<Integer> x = new ArrayList<>();
+f(x);
+System.out.println(x);`,a:["[1]","[2]","[1, 2]","[]"],e:"Java her zaman pass-by-value'dur: referansın kopyası geçer. Kopyayla nesneyi değiştirebilirsin, ama kopyayı başka nesneye bağlamak dışarıyı etkilemez."},
+{q:"Ekrana ne yazar?",c:`System.out.println(5 / 2 * 2.0);`,a:["4.0","5.0","4","2.5"],e:"Soldan sağa gider: 5/2 iki int olduğu için 2'dir. Sonra 2 * 2.0 = 4.0."},
+{q:"Ekrana ne yazar?",c:`System.out.println('a' + 1);
+System.out.println("a" + 1);`,a:["98 ve a1","b ve a1","a1 ve a1","98 ve 98"],e:"char aritmetikte int'e yükselir ('a' = 97). String ile + ise birleştirmedir."},
+{q:"`final List<String> l = new ArrayList<>();` sonrasında hangisi doğru?",a:["l.add(\"x\") çalışır, l = null derlenmez","İkisi de derlenmez","l.add(\"x\") derlenmez, l = null çalışır","l.add(\"x\") çalışma anında hata fırlatır"],e:"`final` referansı kilitler, nesnenin içini değil. İçerik de değişmesin istiyorsan `List.of` veya `List.copyOf` kullan."},
+{q:"Klasik `public static void main` neden `static`?",a:["JVM, sınıftan nesne üretmeden çağırabilsin diye","JVM metodu her thread'de ayrı ayrı çağırabilsin diye","Başka sınıflar onu ezebilsin diye","Bellekte tek thread kullanılsın diye"],e:"Static metot sınıfa aittir, nesne gerekmez. Bonus: Java 25 ile instance main metotları da kalıcı özellik oldu."},
+{q:"Bu kod ne yapar?",c:`void f() {
+    int x;
+    System.out.println(x);
+}`,a:["Derlenmez","0 yazar","null yazar","NullPointerException fırlatır"],e:"Yerel değişkenlerin varsayılan değeri yoktur. Varsayılan (0, false, null) yalnızca alanlara ve dizi elemanlarına verilir."},
+{q:"Bir ödeme sisteminde para tutarı için hangisi uygun?",a:["BigDecimal","double","float","Double"],e:"double ikilik tabanda çalışır: 0.1 + 0.2, 0.3'e eşit çıkmaz. Para için BigDecimal ya da kuruş cinsinden long kullan."},
+{q:"`final`, `finally`, `finalize` üçlüsünde doğru eşleşme hangisi?",a:["değiştirilemezlik, try sonrası blok, eski GC kancası","try sonrası blok, değiştirilemezlik, eski GC kancası","eski GC kancası, try sonrası blok, değiştirilemezlik","değiştirilemezlik, eski GC kancası, try sonrası blok"],e:"`finalize` Java 9'dan beri deprecated: ne zaman çalışacağı belirsizdir. Temizlik için try-with-resources kullan."},
+{q:"Bu kod ne yapar?",c:`Integer x = null;
+int y = x;`,a:["NullPointerException fırlatır","Unboxing null'ı 0'a çevirir, y = 0 olur","Derlenmez","y = null olur"],e:"Unboxing arka planda `x.intValue()` çağırır. x null olunca patlar."},
+{t:"bug",q:"Kullanıcı girişten \"admin\" yazıyor ama kapı açılmıyor. Hatalı satırı vur!",c:`String rol = scanner.nextLine();
+rol = rol.trim();
+if (rol == "admin") {
+    kapiyiAc();
+}`,n:2,e:"Çalışma anında gelen String pool'daki nesne değildir. Doğrusu `\"admin\".equals(rol)`; böyle yazınca rol null olsa da patlamaz."},
+{t:"bug",q:"Bu sınıf derlenmiyor. Suçlu satır hangisi?",c:`class Sayac {
+    int adet = 0;
+    static void artir() {
+        adet++;
+    }
+}`,n:3,e:"Static metodun `this`'i yoktur, bu yüzden instance alana doğrudan erişemez."},
+{t:"sort",q:"Tipi doğru kovaya at",b:["Primitive","Wrapper","Diğer nesne"],i:[["int",0],["Integer",1],["String",2],["char",0],["Character",1],["int[]",2],["boolean",0],["Double",1],["long",0],["Object",2]],e:"8 primitive var: byte, short, int, long, float, double, char, boolean. String primitive değildir, diziler de nesnedir."},
+{t:"order",q:"Kod yazdın. Çalışana kadar ne olur?",s:["Kaynak .java dosyasına yazılır","javac bytecode üretir (.class)","ClassLoader sınıfı yükler","Bytecode doğrulanır","Yorumlayıcı çalıştırmaya başlar","JIT sıcak kodu makine koduna çevirir"],e:"Aynı .class her platformda çalışır, çünkü platforma özgü olan JVM'dir. JIT de sık çalışan kodu hızlandırır."}
+]},
+{ k:"oop", ad:"OOP ve SOLID", boss:"Kalıtım Kadir", laf:"Bu tacı babamdan extends ettim!", son:"Composition... keşke seni dinleseydim.", renk:"#c9563f", soru:[
+{q:"Overloading ile overriding farkı ne?",a:["Overload aynı isim, farklı parametre; override alt sınıfta aynı imza","Overload alt sınıfta aynı imza; override aynı isim, farklı parametre","İkisi de çalışma anında seçilir","İkisi de sadece dönüş tipini değiştirir"],e:"Overload derleme anında, override çalışma anında nesnenin gerçek tipine göre çözülür."},
+{q:"Ekrana ne yazar?",c:`class Hayvan { String ses() { return "..."; } }
+class Kedi extends Hayvan {
+    @Override String ses() { return "miyav"; }
+}
+Hayvan h = new Kedi();
+System.out.println(h.ses());`,a:["miyav","...","Derlenmez","ClassCastException"],e:"Polymorphism: değişkenin tipi neyi çağırabileceğini, nesnenin tipi hangi gövdenin çalışacağını belirler."},
+{q:"Ekrana ne yazar?",c:`class A { static String ad() { return "A"; } }
+class B extends A { static String ad() { return "B"; } }
+A x = new B();
+System.out.println(x.ad());`,a:["A","B","Derlenmez","AB"],e:"Static metotlar override edilmez, gizlenir (hiding). Çağrı değişkenin tipine, yani A'ya bağlanır."},
+{q:"Ne zaman interface yerine abstract class seçersin?",a:["Alt sınıflar ortak state ve constructor paylaşacaksa","Bir sınıfın aynı anda birden çok tipi uygulaması gerekiyorsa","Sadece sabitler tutulacaksa","Hiç gövdeli metot olmayacaksa"],e:"Interface'te instance alan ve constructor olmaz ama çoklu uygulanır, default metodu da olabilir. Abstract class tek kalıtımdır, state taşır."},
+{q:"Encapsulation'ın asıl amacı ne?",a:["Nesnenin state'ini korumak ve değişimi kontrol etmek","Her alana public getter ve setter ekleyip erişimi açmak","Kodu farklı paketlere bölmek","Alt sınıf sayısını artırmak"],e:"Her alana körlemesine setter koymak encapsulation değildir. `yatir(tutar)` gibi kural içeren metotlar koymaktır."},
+{q:"\"Composition over inheritance\" ne demek?",a:["Davranışı miras almak yerine başka nesneyi alan olarak kullan","Her sınıfı mutlaka final yap","Ortak kodu en üstteki abstract class'ta topla ve herkes türesin","Sınıfları tek dosyada birleştir"],e:"Kalıtım sıkı bağ kurar; üst sınıf değişince alt sınıf kırılabilir. \"X bir Y'dir\" diyemiyorsan composition kullan."},
+{q:"Ekrana ne yazar?",c:`class A { A() { System.out.print("A"); } }
+class B extends A { B() { System.out.print("B"); } }
+new B();`,a:["AB","BA","B","A"],e:"Constructor'ın ilk işi `super()` çağırmaktır, yazmasan bile. Önce üst sınıf kurulur."},
+{q:"Java neden sınıflarda çoklu kalıtımı desteklemez?",a:["Aynı metot iki üst sınıftan gelirse belirsizlik doğar","Bellek yetmediği için","ClassLoader bir sınıf için tek üst sınıf yükleyebildiği için","Constructor'lar static olduğu için"],e:"Buna diamond problem denir. İki interface aynı default metodu verirse derleyici seni override etmeye zorlar."},
+{q:"`Kare extends Dikdortgen`: setGenislik yüksekliği de değiştiriyor. Hangi ilke bozuldu?",a:["Liskov Substitution","Single Responsibility","Interface Segregation","Dependency Inversion"],e:"Alt tip, üst tipin yerine geçtiğinde beklenen davranış bozulmamalı. Dikdörtgen bekleyen kod kareyle şaşırır."},
+{q:"Yeni ödeme tipi için her seferinde dev if-else'i değiştiriyorsun. Hangi ilke çiğneniyor?",a:["Open/Closed","Liskov Substitution","Interface Segregation","DRY"],e:"Kod genişlemeye açık, değişikliğe kapalı olmalı. Çözüm: `Odeme` interface'i ve her tip için ayrı sınıf (Strategy)."},
+{q:"Aynı paket dışındaki alt sınıfların görebildiği en dar erişim belirleyici hangisi?",a:["protected","private","package-private (belirteçsiz)","public"],e:"Dardan genişe: private, package-private, protected, public. protected = aynı paket + alt sınıflar."},
+{q:"Dependency Inversion hangi cümledir?",a:["Üst seviye kod somut sınıfa değil soyutlamaya bağlı olsun","Bağımlılıklar ters sırada yüklensin","Üst sınıflar, alt sınıfların metotlarını doğrudan çağırsın","Her sınıfın tek bağımlılığı olsun"],e:"`SiparisServisi`, `MySqlRepo`'yu değil `SiparisRepo` interface'ini bilmeli. Spring'deki DI bu ilkeyi uygulamayı kolaylaştırır."},
+{t:"bug",q:"equals hiç çağrılmıyor, HashSet kopya dolu. Hatalı satır?",c:`class Kart {
+    final int no;
+    Kart(int no) { this.no = no; }
+    public boolean equals(Kart k) { return no == k.no; }
+    @Override public int hashCode() { return no; }
+}`,n:3,e:"Parametre `Object` olmalı. Bu haliyle override değil overload. `@Override` yazılsaydı derleyici yakalardı."},
+{t:"bug",q:"Derleyici kızdı. Hangi satıra?",c:`class Hayvan { public void ye() {} }
+class Kedi extends Hayvan {
+    @Override
+    void ye() {}
+}`,n:3,e:"Override ederken erişim daraltılamaz. public metot, alt sınıfta da public olmalı."},
+{t:"sort",q:"Özellik kime ait?",b:["Sadece interface","Sadece abstract class","İkisi de"],i:[["Çoklu uygulanabilir",0],["Constructor'ı var",1],["Soyut metot içerir",2],["Instance alan tutar",1],["Alanları hep public static final",0],["new ile üretilemez",2],["Gövdeli metodu olabilir",2],["implements ile kullanılır",0],["protected metodu olabilir",1]],e:"Java 8'den beri interface'te default ve static, 9'dan beri private metot da olabilir. Temel fark: state, constructor ve çoklu uygulama."},
+{t:"order",q:"SOLID'i harf sırasıyla diz",s:["Tek sorumluluk (Single Responsibility)","Genişlemeye açık, değişime kapalı (Open/Closed)","Alt tip üst tipin yerine geçer (Liskov)","Küçük, odaklı interface'ler (Interface Segregation)","Soyutlamaya bağımlılık (Dependency Inversion)"],e:"Mülakatta sadece saymak yetmez, her harf için bir cümlelik örnek hazırla."}
+]},
+{ k:"hata", ad:"String ve exception'lar", boss:"Exception Ebru", laf:"Beni catch edebileceğini mi sandın?", son:"Tamam... finally bitti.", renk:"#d8433b", soru:[
+{q:"String neden immutable?",a:["Pool paylaşımı, güvenlik, thread safety ve sabit hash için","Daha az metot içersin diye","Heap yerine stack'te tutulup GC'den tamamen muaf olsun diye","char dizileri değiştirilemediği için"],e:"Değişebilseydi pool'daki tek nesneyi değiştiren herkesi etkilerdi. HashMap key'i olarak da güvenlidir; hash'i saklanabilir."},
+{q:"Ekrana ne yazar?",c:`String s = "java";
+s.toUpperCase();
+System.out.println(s);`,a:["java","JAVA","Java","null"],e:"String metotları yeni String döner. Sonucu atamadın: `s = s.toUpperCase();` olmalıydı."},
+{q:"Tek thread'li bir döngüde 100.000 parça birleştireceksin. Seçimin?",a:["StringBuilder","String ile +=","StringBuffer","String.concat"],e:"+= her turda yeni nesne ve kopya üretir: O(n²). StringBuffer synchronized olduğu için tek thread'de gereksiz maliyet getirir."},
+{q:"Bu metot ne döner?",c:`int f() {
+    try { return 1; }
+    finally { return 2; }
+}`,a:["2","1","Derlenmez","Önce 1, sonra 2"],e:"finally'deki return, try'ın dönüşünü ezer. Fırlatılan exception'ı bile yutar. Bu yüzden finally'de return yazılmaz."},
+{q:"Checked ve unchecked exception farkı ne?",a:["Checked'i derleyici yakalatır ya da throws ister","Unchecked'i derleyici yakalatır, checked serbesttir","Unchecked asla yakalanamaz","Checked daha hızlı fırlatılır"],e:"RuntimeException, Error ve alt sınıfları unchecked'tir. Geri kalan Throwable'lar checked'tir."},
+{q:"`throw` ile `throws` farkı ne?",a:["throw fırlatır, throws imzada bildirir","throw imzada bildirir, throws fırlatır","throw sadece Error içindir","Fark yoktur"],e:"`throw new X()` gövdede bir eylemdir. `void f() throws X` çağırana uyarıdır."},
+{q:"try-with-resources için kaynak neyi uygulamalı?",a:["AutoCloseable","Serializable","Cloneable","Runnable"],e:"Kaynaklar açılışın ters sırasıyla kapanır. close da hata atarsa asıl hataya suppressed olarak eklenir."},
+{q:"finally hangi durumda çalışmaz?",a:["System.exit çağrılırsa","try içinde return varsa","catch içinde yeni exception fırlarsa","Exception hiç yakalanmazsa"],e:"System.exit JVM'i kapatır. JVM çökerse de çalışmaz. Return ve exception durumlarında çalışır."},
+{q:"OutOfMemoryError ve StackOverflowError hangi ailedendir?",a:["Error","RuntimeException","IOException","Checked exception"],e:"Error, uygulamanın genelde toparlayamayacağı sorunlardır. Yakalamak yerine sebebini düzeltirsin."},
+{q:"Yakaladığın exception'ı özel exception'a sarıyorsun. En doğrusu?",a:["throw new SiparisException(\"...\", e);","throw new SiparisException(e.getMessage());","e.printStackTrace(); return null;","catch bloğunu boş bırakmak"],e:"Asıl sebebi (cause) geçmezsen stack trace kaybolur ve gece 3'te production'da kör kalırsın."},
+{q:"`\" \".isEmpty()` ve `\" \".isBlank()` ne döner?",a:["false ve true","true ve true","true ve false","false ve false"],e:"isEmpty uzunluk 0 mı diye bakar. isBlank (Java 11) sadece boşluk mu diye bakar."},
+{t:"bug",q:"Bu kod derlenmiyor. Suçlu satır?",c:`try {
+    dosyaOku();
+} catch (Exception e) {
+    log(e);
+} catch (IOException e) {
+    tekrarDene();
+}`,n:4,e:"Exception, IOException'ı zaten yakalar; ikinci catch'e ulaşılamaz. Dar olan önce yazılır."},
+{t:"bug",q:"Hata oluyor ama log'da iz yok. Katil satır?",c:`try {
+    odemeAl(siparis);
+} catch (OdemeException e) {
+    // sonra bakarım
+}
+siparis.onayla();`,n:3,e:"Exception yutuldu: para alınmadan sipariş onaylandı. En azından logla ve yeniden fırlat."},
+{t:"sort",q:"Exception yağmuru! Kovalara ayır",b:["Checked","Unchecked","Error"],i:[["IOException",0],["NullPointerException",1],["StackOverflowError",2],["SQLException",0],["IllegalArgumentException",1],["OutOfMemoryError",2],["ClassNotFoundException",0],["ClassCastException",1],["InterruptedException",0],["NoClassDefFoundError",2]],e:"Klasik tuzak: ClassNotFoundException checked'tir, NoClassDefFoundError ise Error'dur (derlerken vardı, çalışırken bulunamadı)."},
+{t:"order",q:"try-with-resources içinde hata fırladı. Sıra?",s:["Kaynak açılır","try gövdesi çalışır ve hata fırlar","Kaynağın close() metodu çağrılır","catch bloğu çalışır","finally bloğu çalışır"],e:"Dikkat: kaynak, catch'ten önce kapanır. catch içinde kaynağı artık kullanamazsın."}
+]},
+{ k:"koleksiyon", ad:"Collections", boss:"HashMap Hüsnü", laf:"16 çekmecem var. Seni hangisine koysam?", son:"Load factor'üm doldu... resize!", renk:"#b8447a", soru:[
+{q:"HashMap'te `get(key)` ortalama kaç adımda bulur?",a:["O(1)","O(n)","O(log n)","O(n log n)"],e:"hashCode bucket'ı, equals doğru kaydı bulur. Kötü hash'te bucket dolar: ağaca dönüşmüşse O(log n), en kötü O(n)."},
+{q:"İki farklı key aynı bucket'a düştü. HashMap ne yapar?",a:["Aynı bucket'ta zincirler, uzarsa ağaca çevirir","Eski değeri siler","Exception fırlatır","Boş bucket bulana kadar yandaki bucket'lara bakar"],e:"Bucket'ta zincir 8 düğümü aşarsa ve tablo en az 64 genişlikteyse red-black tree'ye dönüşür (Java 8+). Tablo küçükse önce büyür."},
+{q:"equals'ı ezdin, hashCode'u unuttun. HashMap'te ne olur?",a:["Eşit nesneyle ararsın, kayıt bulunmayabilir","Kod derlenmez","Map hash yerine otomatik olarak equals kullanır","Her put exception fırlatır"],e:"Kural: equals true ise hashCode'lar aynı olmalı. Tersi şart değildir; aynı hash farklı nesnelerde olabilir."},
+{q:"HashMap'in varsayılan kapasitesi ve load factor'ü?",a:["16 ve 0.75","10 ve 0.5","32 ve 1.0","8 ve 0.75"],e:"16 × 0.75 = 12. Eleman sayısı bunu aşınca tablo ikiye katlanır ve kayıtlar yeniden dağıtılır."},
+{q:"Ortadan sık okuma, sona ekleme yapıyorsun. ArrayList mi LinkedList mi?",a:["ArrayList: index erişimi O(1), cache dostu","LinkedList: ortadaki elemana erişim O(1), daha hızlı","LinkedList: daha az bellek kullanır","Fark etmez, ikisi de dizi tutar"],e:"LinkedList'te get(i) O(n)'dir ve her düğüm fazladan bellek harcar. Pratikte neredeyse hep ArrayList; kuyruk için ArrayDeque."},
+{q:"Bu kod ne yapar?",c:`List<Integer> l = new ArrayList<>(List.of(1, 2, 3, 4));
+for (Integer x : l) {
+    if (x == 2) l.remove(x);
+}`,a:["ConcurrentModificationException fırlatır","2'yi siler, sonra sorunsuz 3 ve 4 ile devam eder","Derlenmez","Sonsuz döngüye girer"],e:"Fail-fast iterator, liste dışarıdan değişince patlar. Doğrusu `l.removeIf(x -> x == 2)` veya `iterator.remove()`."},
+{q:"Elemanları her zaman sıralı (sorted) tutan Map hangisi?",a:["TreeMap","LinkedHashMap","HashMap","ConcurrentHashMap"],e:"TreeMap red-black tree'dir, işlemler O(log n). LinkedHashMap ekleme sırasını korur, sıralama yapmaz."},
+{q:"Comparable ile Comparator farkı?",a:["Comparable sınıfın doğal sırası, Comparator dışarıdan verilen sıra","Comparable dışarıdan verilen sıra, Comparator sınıfın doğal sırası","Comparable sadece sayılar içindir","Comparator tek sefer kullanılabilir"],e:"`compareTo` sınıfın içinde bir tanedir. Comparator'dan istediğin kadar yazarsın: `Comparator.comparing(Kisi::yas).reversed()`."},
+{q:"Birçok thread aynı map'e yazıyor. Seçimin?",a:["ConcurrentHashMap","HashMap","TreeMap","LinkedHashMap"],e:"ConcurrentHashMap bucket düzeyinde kilitler ve CAS kullanır. Hashtable ve synchronizedMap tüm map'i kilitler."},
+{q:"HashMap ve ConcurrentHashMap'te null key?",a:["HashMap bir tane kabul eder, Concurrent etmez","İkisi de kabul eder","İkisi de etmez","Concurrent bir tane kabul eder, HashMap etmez"],e:"Eşzamanlı ortamda get'in null dönmesi \"yok\" mu, \"değeri null\" mu belli olmazdı. Bu yüzden yasak."},
+{q:"Bu kod ne yapar?",c:`List<String> l = Arrays.asList("a", "b");
+l.set(0, "x");
+l.add("c");`,a:["set çalışır, add UnsupportedOperationException fırlatır","İkisi de çalışır","set UnsupportedOperationException fırlatır, add'e hiç gelinmez","Derlenmez"],e:"Arrays.asList sabit boyutludur ve diziyi sarar. List.of ise tamamen immutable'dır: set de patlar."},
+{q:"HashSet kopyaları nasıl engeller?",a:["Elemanı içteki HashMap'e key olarak koyar","Listeyi baştan sona tarar","Elemanları sıralı tutar ve komşusuna bakar","Sadece == ile karşılaştırır"],e:"HashSet aslında bir HashMap'tir. Bu yüzden equals ve hashCode'un doğru yazılması şart."},
+{t:"bug",q:"map.get(k) aniden null dönmeye başladı. Hangi satır yüzünden?",c:`Map<Kisi, String> map = new HashMap<>();
+Kisi k = new Kisi("Ali");   // hashCode ada göre
+map.put(k, "VIP");
+k.setAd("Veli");
+System.out.println(map.get(k));`,n:3,e:"Key map'teyken hash'i değişti; artık başka bucket'ta aranıyor. Key'ler immutable olmalı: String ya da record gibi."},
+{t:"bug",q:"Büyük sayılarda sıralama bozuluyor. Hatalı satır?",c:`List<Integer> l = getir();
+l.sort((a, b) ->
+    a - b
+);
+yazdir(l);`,n:2,e:"Çıkarma taşabilir (overflow): çok büyük eksi çok küçük negatife döner. `Integer.compare(a, b)` kullan."},
+{t:"sort",q:"Sınıf hangi aileden?",b:["List","Set","Map"],i:[["ArrayList",0],["TreeMap",2],["HashSet",1],["LinkedHashMap",2],["CopyOnWriteArrayList",0],["TreeSet",1],["Hashtable",2],["Vector",0],["EnumMap",2],["LinkedHashSet",1]],e:"Tuzak bilgi: Map, Collection interface'ini genişletmez. List, Set ve Queue genişletir."},
+{t:"order",q:"`map.put(k, v)` içeride ne yapar?",s:["key.hashCode() hesaplanır","Hash bitleri karıştırılır","Bucket indeksi bulunur","Bucket'ta equals ile aynı key aranır","Varsa değer güncellenir, yoksa düğüm eklenir","Eşik aşıldıysa tablo büyür"],e:"En çok sorulan sorulardan biri. İndeks `(n - 1) & hash` ile bulunur; kapasite bu yüzden 2'nin kuvvetidir."}
+]},
+{ k:"stream", ad:"Generics, lambda, stream", boss:"Lambda Lale", laf:"Sekiz kolum var, hepsi anonim!", son:"collect()... beni topladın.", renk:"#8f4b9b", soru:[
+{q:"Functional interface ne demek?",a:["Tek soyut metodu olan interface","Hiç metodu olmayan interface","Sadece static metotlu interface","Generic tip alan interface"],e:"Default ve static metotları istediği kadar olabilir. Lambda, o tek soyut metodun gövdesidir. `@FunctionalInterface` derleyiciye kontrol ettirir."},
+{q:"Ekrana ne yazar?",c:`Stream.of(1, 2, 3)
+    .peek(System.out::print);`,a:["Hiçbir şey","123","1","321"],e:"Stream tembeldir (lazy). Terminal işlem (collect, forEach, count...) yoksa hat hiç çalışmaz."},
+{q:"map ile flatMap farkı?",a:["flatMap iç içe stream'leri tek stream'e düzleştirir","map elemanları paralel, flatMap ise sırayla dönüştürür","flatMap sadece sayılarla çalışır","map eleman siler, flatMap ekler"],e:"Siparişlerden ürün listesi: `siparisler.stream().flatMap(s -> s.urunler().stream())`. map kullansan `Stream<List<Urun>>` türü bir şey kalırdı."},
+{q:"Bu kod ne yapar?",c:`Stream<String> s = Stream.of("a", "b");
+s.forEach(System.out::print);
+s.forEach(System.out::print);`,a:["ab yazar, sonra IllegalStateException","abab yazar","ab yazar, ikinci satır sessiz geçer","Derlenmez"],e:"Stream tek kullanımlıktır. Terminal işlemden sonra tükenir, yenisini açman gerekir."},
+{q:"orElse ile orElseGet farkı?",a:["orElse değeri hep hesaplar, orElseGet sadece boşsa","orElseGet değeri hep hesaplar, orElse sadece boşsa","orElse null dönemez","orElseGet exception fırlatır"],e:"`orElse(dbdenGetir())` Optional dolu olsa bile veritabanına gider. Pahalı işte orElseGet kullan."},
+{q:"Optional'ı nerede kullanmak en uygunu?",a:["Sonucu olmayabilecek metotların dönüş tipi","Entity alanları","Metot parametreleri","Null olabilecek bütün alanlar ve parametreler"],e:"Optional \"sonuç olmayabilir\" demenin yoludur. Serializable değildir; alan ve parametre için tasarlanmadı."},
+{q:"Bu kod neden derlenmez?",c:`int toplam = 0;
+List.of(1, 2).forEach(x -> toplam += x);`,a:["Lambda'daki yerel değişken effectively final olmalı","forEach int kabul etmez","List.of immutable olduğu için forEach ile gezilemez","x'in tipi yazılmadığı için"],e:"Çözüm: `mapToInt(Integer::intValue).sum()`. Değişkeni AtomicInteger yapmak çalışır ama asıl fikir yan etkiden kaçmaktır."},
+{q:"Type erasure ne demek?",a:["Generic tip bilgisi derlemeden sonra büyük ölçüde silinir","Kullanılmayan sınıflar silinir","Cast işlemi yasaklanır","Generic sınıfın her tip için ayrı bir .class kopyası üretilir"],e:"Bu yüzden `new T()` veya `x instanceof List<String>` gibi şeyler (x Object ise) çalışmaz; çalışma anında ikisi de sadece List'tir."},
+{q:"PECS kuralına göre listeden sadece OKUYACAKSAN?",a:["List<? extends T>","List<? super T>","List<Object>","List<T[]>"],e:"Producer Extends, Consumer Super. Liste sana veri üretiyorsa extends, sen ona yazıyorsan super."},
+{q:"`List<Object> l = new ArrayList<String>();` ne olur?",a:["Derlenmez","Çalışır","Uyarı verir ama çalışır","Çalışma anında patlar"],e:"Generics invariant'tır: String bir Object'tir ama List<String> bir List<Object> değildir. Diziler ise covariant'tır."},
+{q:"Kişileri şehre göre gruplayan hangisi?",a:["collect(Collectors.groupingBy(Kisi::sehir))","sorted(Kisi::sehir).toList()","collect(Collectors.joining(Kisi::sehir))","reduce(Kisi::sehir)"],e:"Sonuç `Map<String, List<Kisi>>` olur. Sayı istersen ikinci parametreye `Collectors.counting()` ver."},
+{q:"parallelStream ne zaman mantıklı?",a:["Çok veri, CPU ağırlıklı ve bağımsız işlemlerde","Her zaman, çünkü daha hızlıdır","Her elemanda veritabanına giden yavaş işlemlerde","10 elemanlık listelerde"],e:"Ortak ForkJoinPool'u kullanır; içinde blocking I/O yaparsan tüm uygulamayı yavaşlatabilirsin. Önce ölç."},
+{t:"bug",q:"Kişiler id'ye göre map'leniyor, bazen patlıyor. Hangi satır?",c:`var map = siparisler.stream()
+    .filter(s -> s.aktif())
+    .collect(Collectors.toMap(
+        s -> s.musteriId(),
+        s -> s));`,n:2,e:"Aynı müşteride iki sipariş varsa toMap `IllegalStateException: Duplicate key` atar. Üçüncü parametre olarak birleştirme ver ya da groupingBy kullan."},
+{t:"bug",q:"NoSuchElementException geliyor. Hangi satır?",c:`Optional<Kisi> k = repo.bul(id);
+log("aranıyor");
+String ad = k.get().ad();
+return ad;`,n:2,e:"Boş Optional'da get() patlar. `k.map(Kisi::ad).orElse(\"misafir\")` ya da `orElseThrow(...)` yaz."},
+{t:"sort",q:"Stream işlemi hangi türden?",b:["Ara işlem (lazy)","Terminal işlem"],i:[["filter",0],["collect",1],["map",0],["forEach",1],["sorted",0],["count",1],["distinct",0],["reduce",1],["flatMap",0],["anyMatch",1],["limit",0]],e:"Ara işlem yine Stream döner ve bekler. Terminal işlem hattı çalıştırır ve bitirir."},
+{t:"order",q:"Aktif kişilerin adlarını alfabetik listele",s:["kisiler.stream()",".filter(Kisi::aktif)",".map(Kisi::ad)",".sorted()",".toList();"],e:"map'ten önce filter: ad'a çevirdikten sonra aktif bilgisi kaybolur. sorted() da burada String'leri sıralar."}
+]},
+{ k:"jvm", ad:"JVM, bellek ve GC", boss:"Çöpçü Cemal", laf:"Referansın yoksa seni toplarım!", son:"Stop... the... world...", renk:"#6b4a9e", soru:[
+{q:"Yerel değişkenler ve nesneler nerede durur?",a:["Yerel değişkenler stack'te, nesneler heap'te","Yerel değişkenler heap'te, nesneler stack'te","İkisi de Metaspace'te","İkisi de stack'te"],e:"Stack'teki değişken, heap'teki nesnenin referansını tutar. Her thread'in kendi stack'i vardır, heap ortaktır."},
+{q:"Bir nesne ne zaman GC'ye aday olur?",a:["GC root'lardan ulaşılamadığında","Değişkenine null atandığı an","Referans sayacı sıfırlandığında","Bulunduğu metot bittiğinde mutlaka"],e:"Java referans saymaz, erişilebilirliğe bakar. Bu yüzden birbirini gösteren iki yetim nesne de toplanır."},
+{q:"`System.gc()` ne yapar?",a:["GC için bir rica gönderir, garanti yok","GC'yi anında ve zorla çalıştırır, bitene kadar bekler","Tüm heap'i boşaltır","GC'yi kapatır"],e:"JVM isteği görmezden gelebilir. Production kodunda çağırmak genellikle kötü işarettir."},
+{q:"Java 9'dan beri sunucularda varsayılan GC?",a:["G1","Serial","Parallel","CMS"],e:"G1 heap'i bölgelere (region) ayırır ve hedef duraklama süresine çalışır. ZGC çok düşük duraklama içindir. CMS Java 14'te kaldırıldı."},
+{q:"GC varken memory leak olur mu?",a:["Evet, gereksiz nesneye referans tutulursa","Hayır, GC kullanılmayan her nesneyi bulur","Sadece native kodda olur","Sadece finalize kullanılırsa"],e:"Klasik suçlular: büyüyen static koleksiyonlar, sınırsız cache, kaldırılmayan listener'lar, temizlenmeyen ThreadLocal."},
+{q:"StackOverflowError'ın en yaygın sebebi?",a:["Sonu gelmeyen recursion","Çok büyük bir ArrayList","Çok fazla sınıf yüklenmesi","Kapatılmayan dosyalar"],e:"Her çağrı stack'e bir frame koyar. Heap dolarsa hata OutOfMemoryError: Java heap space olur."},
+{q:"Metaspace'te ne tutulur?",a:["Sınıf meta verileri","Yerel değişkenler","Yeni oluşturulan nesneler","String literal'leri"],e:"Java 8'de PermGen'in yerini aldı ve native bellekte durur. String pool ise heap'tedir."},
+{q:"Generational GC hangi gözleme dayanır?",a:["Nesnelerin çoğu genç yaşta ölür","Büyük nesneler hızlı ölür","Eski nesneler daha küçüktür","Her nesne eşit süre yaşar"],e:"Bu yüzden Young bölge sık ve ucuz (minor GC), Old bölge seyrek temizlenir."},
+{q:"\"Stop-the-world\" ne demek?",a:["GC sırasında uygulama thread'lerinin durması","JVM'in kapanması","Bütün thread'lerin birbirini bekleyip deadlock'a girmesi","İşletim sisteminin yeniden başlaması"],e:"Uzun duraklama = kullanıcıya gecikme. ZGC ve Shenandoah işin çoğunu uygulama çalışırken yapar."},
+{q:"JIT compiler ne iş yapar?",a:["Sık çalışan bytecode'u makine koduna derler","Java kaynak kodunu bytecode'a derler, .class üretir","Kullanılmayan nesneleri siler","Sınıfları diskten okur"],e:"Bu yüzden Java uygulaması ısındıkça hızlanır. .java'dan bytecode'a çeviren javac'tır."},
+{q:"-Xms ve -Xmx neyi ayarlar?",a:["Heap'in başlangıç ve en büyük boyutu","Stack'in en küçük ve en büyük boyutu","Metaspace boyutu","Thread sayısı"],e:"Thread stack boyutu -Xss'tir. Container'da -XX:MaxRAMPercentage da kullanışlıdır."},
+{q:"WeakReference ne işe yarar?",a:["GC'nin nesneyi toplamasını engellemez","Nesneyi doğrudan Old bölgeye taşır","Nesneyi thread-safe yapar","Nesneyi diske yazar"],e:"Sadece weak referansı kalan nesne toplanabilir. SoftReference bellek sıkışınca bırakılır. WeakHashMap bu fikri key'lerde kullanır."},
+{t:"bug",q:"Heap günlerdir şişiyor. Sızıntı hangi satırda başlıyor?",c:`class Oturumlar {
+    private static final Map<String, byte[]> CACHE = new HashMap<>();
+    void giris(String id) {
+        byte[] veri = yukle(id);
+        CACHE.put(id, veri);
+    }
+}`,n:4,e:"Static map'e sürekli ekleniyor, hiç silinmiyor. Sınırlı ve süreli cache (örneğin Caffeine) kullan. Teşhis: heap dump + MAT."},
+{t:"bug",q:"StackOverflowError! Hangi satır?",c:`int faktoriyel(int n) {
+    int alt = n - 1;
+    return n * faktoriyel(alt);
+}`,n:2,e:"Durma koşulu yok: `if (n <= 1) return 1;` eksik. Her çağrı stack'e yeni frame koyar."},
+{t:"sort",q:"Bu nerede yaşar?",b:["Stack","Heap","Metaspace"],i:[["new Kisi()",1],["Yerel int değişken",0],["Sınıf tanımı",2],["String pool",1],["Metot çağrı frame'i",0],["Dizi içeriği",1],["Metot bytecode'u",2],["Yerel referans değişkeni",0],["Instance alanı",1]],e:"Instance alanı primitive bile olsa nesnesiyle birlikte heap'tedir. Mülakatçıların sevdiği tuzak budur."},
+{t:"order",q:"Bir nesnenin hayatı (klasik generational GC)",s:["Eden'da doğar","Minor GC'den sağ çıkar","Survivor alanına taşınır","Yaşı her GC'de artar","Eşiği geçince Old bölgeye terfi eder","Ulaşılamaz olunca Old temizliğinde toplanır"],e:"Çoğu nesne Eden'dan hiç çıkmaz. Old'a çok nesne sızıyorsa pahalı GC'ler artar."}
+]},
+{ k:"thread", ad:"Multithreading", boss:"Deadlock Deniz", laf:"Sen beni bekle, ben seni. Sonsuza kadar.", son:"Kilidi... bıraktım...", renk:"#4d4fa3", soru:[
+{q:"`t.run()` ile `t.start()` farkı?",a:["start yeni thread açar, run aynı thread'de çalışır","run yeni thread açar, start aynı thread'de çalışır","İkisi de yeni thread açar","run iki kez, start sınırsız çağrılabilir"],e:"run() sıradan metot çağrısıdır. Aynı thread'e ikinci kez start() dersen IllegalThreadStateException alırsın."},
+{q:"İki thread `sayac++` yapıyor, sonuç eksik çıkıyor. Neden?",a:["++ atomik değil: oku, artır, yaz","int thread'ler arasında paylaşılamaz","JVM ikinci thread'i iptal eder","Thread'ler farklı heap kullanır"],e:"Buna race condition denir. Çözümler: AtomicInteger, synchronized, Lock ya da yoğun yazmada LongAdder."},
+{q:"`volatile` neyi garanti eder?",a:["Görünürlüğü ve sıralamayı, ama atomik ++ sağlamaz","Okuma, artırma ve yazmanın tek atomik adım olmasını","Sadece tek thread'in erişmesini","Değişkenin hiç değişmemesini"],e:"Bir thread'in yazdığını diğerleri görür (happens-before). `volatile boolean calis` bayrağı için idealdir, sayaç için değil."},
+{q:"`wait()` ile `Thread.sleep()` farkı?",a:["wait kilidi bırakır, sleep bırakmaz","sleep kilidi bırakır, wait bırakmaz","İkisi de kilidi bırakır","İkisi de sadece main thread'de çalışır"],e:"wait, synchronized blok içinde çağrılır ve notify ile uyanır. Koşulu hep while içinde kontrol et (spurious wakeup)."},
+{q:"Deadlock'u önlemenin en pratik yolu?",a:["Kilitleri her yerde aynı sırayla almak","Daha çok thread açmak","Paylaşılan her değişkeni volatile yapmak","Thread priority yükseltmek"],e:"tryLock ile zaman aşımı da işe yarar. Teşhis için `jstack` ile thread dump al, deadlock'u kendisi yazar."},
+{q:"Neden `new Thread()` yerine ExecutorService?",a:["Thread'leri tekrar kullanır, sayıyı ve kuyruğu yönetir","Race condition'ları kendisi çözer","Ortak veriyi korur, synchronized yazmaya gerek bırakmaz","synchronized gereksiz hale gelir"],e:"Platform thread pahalıdır, sınırsız açmak uygulamayı devirir. Havuz ortak veriyi korumaz; o hâlâ senin işin."},
+{q:"Runnable ile Callable farkı?",a:["Callable değer döner ve checked exception atabilir","Runnable değer döner, Callable ise sadece exception atar","Callable sadece virtual thread'de çalışır","Runnable senkron, Callable asenkrondur"],e:"submit(callable) sana Future verir; future.get() sonucu bekler."},
+{q:"CompletableFuture'ın Future'a göre artısı?",a:["Adımları bloklamadan zincirleyip birleştirebilirsin","get() çağrısı bloklamaz, sonuç hazır değilse null döner","Exception fırlatmasını engeller","Thread kullanmadan çalışır"],e:"thenApply, thenCompose, thenCombine, exceptionally. Örnek: iki API'yi paralel çağır, sonucu thenCombine ile birleştir."},
+{q:"`synchronized` instance metot neyi kilitler?",a:["this nesnesini","Class nesnesini","Sadece o metodu","Tüm heap'i"],e:"static synchronized ise Class nesnesini kilitler. Yani ikisi birbirini beklemez: klasik tuzak."},
+{q:"ReentrantLock'un synchronized'a göre artısı?",a:["tryLock, zaman aşımı ve adil sıra sunar","Metot bitince kilidi otomatik bırakır","Hiçbir zaman beklemez","Deadlock'u imkânsız kılar"],e:"Bedeli: unlock'u finally içinde sen çağırmalısın."},
+{q:"CountDownLatch ile CyclicBarrier farkı?",a:["Latch tek kullanımlık, Barrier yeniden kullanılabilir","Barrier tek kullanımlık, Latch yeniden kullanılabilir","Latch sadece 2 thread destekler","Aynı sınıfın iki adıdır"],e:"Latch: \"5 servis hazır olunca başla\". Barrier: \"herkes bu noktaya gelince hep birlikte devam\"."},
+{q:"Thread havuzunda ThreadLocal kullandın, remove yapmadın. Risk?",a:["Veri sonraki isteğe sızar ve bellek birikir","Thread hemen ölür","Kod derlenmez","Değer o anda çalışan diğer thread'lere de görünür"],e:"Havuz thread'leri tekrar kullanılır. Bir kullanıcının verisi diğerine görünebilir. finally içinde remove() çağır."},
+{t:"bug",q:"Exception olunca herkes sonsuza dek bekliyor. Hangi satır yanlış yerde?",c:`lock.lock();
+try {
+    kasa.guncelle();
+    lock.unlock();
+} catch (KasaException e) {
+    log(e);
+}`,n:3,e:"guncelle() patlarsa unlock hiç çalışmaz. unlock her zaman finally bloğunda olmalı."},
+{t:"bug",q:"Double-checked locking singleton. Eksik olan satır?",c:`class Tek {
+    private static Tek ornek;
+    static Tek al() {
+        if (ornek == null) {
+            synchronized (Tek.class) {
+                if (ornek == null) ornek = new Tek();
+            }
+        }
+        return ornek;
+    }
+}`,n:1,e:"Alan `volatile` olmalı; yoksa başka thread yarım kurulmuş nesneyi görebilir. En temiz çözüm: enum singleton."},
+{t:"sort",q:"Kod thread-safe mi?",b:["Thread-safe","Değil"],i:[["ConcurrentHashMap",0],["ArrayList",1],["AtomicInteger",0],["HashMap",1],["String",0],["StringBuilder",1],["SimpleDateFormat",1],["StringBuffer",0],["BlockingQueue uygulamaları",0],["LocalDate",0]],e:"Immutable nesneler (String, LocalDate) bedavadan thread-safe'tir. SimpleDateFormat meşhur tuzaktır, yerine DateTimeFormatter."},
+{t:"order",q:"Deadlock nasıl doğar?",s:["T1, A kilidini alır","T2, B kilidini alır","T1, B kilidini ister ve bekler","T2, A kilidini ister ve bekler","İkisi de sonsuza kadar bekler"],e:"Döngüsel bekleme. İki thread de önce A sonra B alsaydı bu döngü hiç oluşmazdı."}
+]},
+{ k:"modern", ad:"Modern Java (8'den 25'e)", boss:"Record Rıza", laf:"Hâlâ getter mı yazıyorsun, ihtiyar?", son:"Plak... takıldı... takıldı...", renk:"#2f6d9c", soru:[
+{q:"`record Nokta(int x, int y) {}` sana ne verir?",a:["Constructor, x() ve y(), equals, hashCode, toString","Constructor, getX() ve setX(), equals, hashCode, toString","Sadece constructor","Serileştirme ve veritabanı eşlemesi"],e:"Record'lar final'dır, alanları değişmez. DTO ve map key'i için biçilmiş kaftan."},
+{q:"Record ile hangisi YAPILAMAZ?",a:["Başka sınıftan extends etmek","Interface uygulamak","Constructor'da doğrulama yapmak","Static metot eklemek"],e:"Record gizlice java.lang.Record'dan türer. Ek instance alan da tanımlayamazsın."},
+{q:"Sealed class ne sağlar?",a:["Kimlerin alt sınıf olabileceğini sınırlar","Sınıftan doğrudan nesne üretmeyi yasaklar","Alanları şifreler","Sınıfı thread-safe yapar"],e:"`sealed interface Sekil permits Daire, Kare {}`. switch tüm tipleri kapsıyorsa default gerekmez; yeni tip eklenince derleyici seni uyarır."},
+{q:"Virtual thread'ler hangi iş için parlar?",a:["Çok sayıda, çoğu bekleyen I/O işi","Ağır matematik hesabı","GPU işlemleri","Çekirdekleri dolduran görüntü işleme"],e:"Java 21 ile kalıcı oldu. Beklerken taşıyıcı thread'i bırakır. CPU işini hızlandırmaz, orada çekirdek sayısı belirleyicidir."},
+{q:"Virtual thread'leri nasıl kullanmalısın?",a:["Her iş için yeni bir tane aç, havuzlama","Pahalı oldukları için sabit havuzda tut","Sadece synchronized içinde aç","Uygulama başına bir tane aç"],e:"`Executors.newVirtualThreadPerTaskExecutor()`. Kaynağı sınırlamak için Semaphore kullan. Java 21-23'te synchronized içinde bloklama pinning yapar, 24 bunu büyük ölçüde çözdü."},
+{q:"`var` hakkında doğru olan?",a:["Tip derleme anında belli olur, sonra değişmez","Java'yı dinamik tipli yapar","Alan ve parametre tipi olarak kullanılabilir","null ile başlatılabilir"],e:"Java 10. Sadece başlangıç değeri olan yerel değişkenlerde (lambda parametresi istisnası Java 11'de geldi)."},
+{q:"Ekrana ne yazar?",c:`Object o = "kahve";
+if (o instanceof String s && s.length() > 3)
+    System.out.println(s.toUpperCase());`,a:["KAHVE","kahve","Derlenmez, cast eksik","ClassCastException"],e:"Pattern matching for instanceof (Java 16): kontrol ve cast tek adımda."},
+{q:"Yeni `switch` ifadesinin (->) eski switch'ten farkı?",a:["Fall-through yok ve değer dönebilir","Sadece int ve enum değerleriyle çalışır","break yazmak zorunlu","default her zaman yasak"],e:"`int g = switch (gun) { case PZT -> 1; default -> 0; };` Java 14. Java 21'de tip ve record pattern'leri de geldi."},
+{q:"Default metotlar Java 8'de neden eklendi?",a:["Interface'e metot eklerken eski uygulamaları kırmamak için","Abstract class'ı kaldırmak için","Interface'lerin de state ve constructor sahibi olabilmesi için","Lambda'ları hızlandırmak için"],e:"Collection'a `stream()` böyle eklendi. Yoksa dünyadaki tüm Collection uygulamaları derlenmezdi."},
+{q:"`java.util.Date` yerine neden `java.time`?",a:["Immutable, thread-safe ve anlaşılır","Daha eski sistemlerde de çalışır","Sadece UTC destekler","Veritabanına yazılamaz"],e:"LocalDate tarih, Instant zaman noktası, ZonedDateTime bölgeli zaman. Kayıtlarda Instant sakla, gösterirken bölgeye çevir."},
+{q:"Text block nasıl yazılır?",a:["Üç çift tırnak arasında","Üç tek tırnak arasında","Ters tırnak arasında","@Text annotation'ı ile"],e:"Java 15. JSON ve SQL'i kaçış karakteri olmadan yazarsın."},
+{q:"Hangisi LTS sürümlerin doğru listesi?",a:["8, 11, 17, 21, 25","8, 10, 14, 18, 22","9, 12, 16, 20, 24","7, 9, 13, 19, 23"],e:"LTS'ler Java 17'den beri iki yılda bir geliyor. \"Hangi sürümü kullandın, neden?\" sorusuna hazır ol."},
+{t:"bug",q:"Derlenmeyen satır?",c:`record Kisi(String ad, int yas) {}
+var k = new Kisi("Ada", 30);
+System.out.println(k.ad());
+k.yas = 31;`,n:3,e:"Record alanları private final'dır. Değişiklik için yeni nesne: `new Kisi(k.ad(), 31)`."},
+{t:"bug",q:"Record \"immutable\" diye güvendik ama içi değişti. Hangi satır değiştirdi?",c:`record Takim(List<String> uyeler) {}
+var liste = new ArrayList<>(List.of("Ada"));
+var t = new Takim(liste);
+liste.add("Can");
+System.out.println(t.uyeler());`,n:3,e:"Record yüzeysel (shallow) immutable'dır. Constructor'da `uyeler = List.copyOf(uyeler);` yap."},
+{t:"sort",q:"Özellik hangi sürümde kalıcı oldu?",b:["Java 8","9 ile 17 arası","Java 21"],i:[["Lambda",0],["Record",1],["Virtual thread",2],["Stream API",0],["var",1],["switch'te tip pattern'i",2],["Optional",0],["Sealed class",1],["Sequenced Collections",2],["Text block",1]],e:"Sürüm hikâyesi anlatmak mülakatta güven verir: 8 fonksiyonel, 17 record ve sealed, 21 virtual thread."},
+{t:"order",q:"Özellikleri çıkış sırasına diz",s:["Lambda ve Stream (8)","Modül sistemi (9)","var (10)","Text block (15)","Record (16)","Sealed class (17)","Virtual thread (21)"],e:"Parantezdekiler kalıcı oldukları sürümler. Çoğu daha önce preview olarak denendi."}
+]},
+{ k:"spring", ad:"Spring Boot", boss:"Bean Bahar", laf:"Ben container'ın gözde bean'iyim!", son:"@PreDestroy... çağrıldı...", renk:"#23756f", soru:[
+{q:"Dependency Injection'ı bir cümleyle anlat",a:["Nesne bağımlılığını kendi üretmez, dışarıdan alır","Her sınıf kendi bağımlılığını new ile üretir","Kütüphaneleri Maven otomatik olarak projeye indirir","Sınıflar birbirini static çağırır"],e:"Kontrolün container'a geçmesi IoC'dir, DI bunun uygulanma şeklidir. Kazancın: gevşek bağ ve kolay test."},
+{q:"Hangi injection türü öneriliyor?",a:["Constructor injection","Field injection (@Autowired alan)","Setter injection","Static injection"],e:"Alanlar final olabilir, eksik bağımlılık açılışta patlar, testte Spring'e gerek kalmaz. Tek constructor varsa @Autowired bile gerekmez."},
+{q:"Spring bean'inin varsayılan scope'u?",a:["singleton","prototype","request","session"],e:"Container başına tek nesne. Bu yüzden bean'de değişken state tutma: tüm istekler aynı nesneyi paylaşır."},
+{q:"@SpringBootApplication hangi üçünü birleştirir?",a:["@Configuration, @EnableAutoConfiguration, @ComponentScan","@Controller, @Service, @Repository","@Bean, @Autowired, @Value","@Configuration, @EnableWebMvc, @EnableTransactionManagement"],e:"(Tam adı @SpringBootConfiguration'dır, o da bir @Configuration'dır.) Tarama ana sınıfın paketinden aşağı iner."},
+{q:"Auto-configuration nasıl karar verir?",a:["Classpath, mevcut bean'ler ve property'lere bakar","Her kütüphaneyi koşulsuz açar","main metodunda yazdığın bean listesini sırayla okur","Annotation'ları rastgele dener"],e:"@ConditionalOnClass, @ConditionalOnMissingBean gibi koşullar. Kendi bean'ini yazarsan genelde otomatik olan geri çekilir."},
+{q:"@Controller ile @RestController farkı?",a:["@RestController, @ResponseBody'yi de içerir","@RestController sadece GET isteklerini destekler","@Controller daha hızlıdır","@Controller JSON dönemez"],e:"@Controller varsayılan olarak view adı döner, @RestController dönüşü gövdeye (JSON) yazar."},
+{q:"@Transactional varsayılan olarak ne zaman rollback yapar?",a:["RuntimeException ve Error'da","Her exception'da","Sadece SQLException'da","Hiçbir zaman, elle yapılır"],e:"Checked exception'da commit eder! İstersen `rollbackFor = Exception.class` ver."},
+{q:"@Component, @Service, @Repository farkı?",a:["Hepsi bean; @Repository ayrıca DB hatalarını çevirir","@Service her public metotta otomatik transaction açar","@Component singleton, diğerleri prototype olur","Hiçbiri taranmaz, elle eklenir"],e:"@Service sadece niyeti anlatır. @Repository, veri katmanı hatalarını DataAccessException'a çevirir."},
+{q:"Aynı interface'ten iki bean var, Spring şaşırdı. Çözüm?",a:["@Primary veya @Qualifier","@Lazy veya @DependsOn","@Scope(\"singleton\")","@Value"],e:"@Primary varsayılanı seçer, @Qualifier ismen ister. Hiçbiri yoksa NoUniqueBeanDefinitionException gelir."},
+{q:"Tüm controller'ların hatalarını tek yerden yönetmek için?",a:["@RestControllerAdvice + @ExceptionHandler","Her metoda try-catch","@Transactional","@ControllerAdvice + @InitBinder"],e:"Tutarlı hata cevabı için ProblemDetail (Spring 6) dönebilirsin."},
+{q:"Dev ve prod için farklı ayar nasıl yönetilir?",a:["Profile: application-prod.yml + spring.profiles.active","Koda if (ortam.equals(\"prod\")) koşulları yazarak","İki ayrı repo tutarak","Her deploy'da kodu değiştirerek"],e:"Şifreler repoya girmez: environment variable veya secret manager'dan gelir."},
+{q:"@SpringBootTest ile @WebMvcTest farkı?",a:["İlki tüm context'i, ikincisi sadece web katmanını kurar","İlki sadece web'i, ikincisi hepsini kurar","İlki sadece JUnit ile, ikincisi sadece Mockito ile çalışır","İkincisi veritabanını test eder"],e:"Dilim testleri hızlıdır. @DataJpaTest de JPA dilimidir. Saf iş mantığını ise Spring'siz JUnit + Mockito ile test et."},
+{t:"bug",q:"Transaction hiç açılmıyor! Sorun hangi satırda?",c:`@Service class SiparisServisi {
+    public void hepsiniIsle(List<Siparis> l) {
+        l.forEach(s -> this.isle(s));
+    }
+    @Transactional
+    public void isle(Siparis s) { repo.save(s); }
+}`,n:2,e:"Self-invocation: this üzerinden çağrı proxy'yi atlar, @Transactional çalışmaz. Metodu başka bean'e taşı. Çok sevilen bir mid-level sorusu."},
+{t:"bug",q:"Kullanıcılar birbirinin sepetini görüyor. Hangi satır?",c:`@Service
+class SepetServisi {
+    private final UrunRepo repo;
+    private List<Urun> sepet = new ArrayList<>();
+    SepetServisi(UrunRepo repo) { this.repo = repo; }
+}`,n:3,e:"Bean singleton'dır: tek liste herkese ortak. State'i veritabanında, cache'te ya da session'da tut."},
+{t:"sort",q:"Annotation hangi işe yarar?",b:["Web katmanı","Bean tanımı","Veri / JPA"],i:[["@GetMapping",0],["@Service",1],["@Entity",2],["@RequestBody",0],["@Bean",1],["@OneToMany",2],["@PathVariable",0],["@Configuration",1],["@Id",2],["@RequestParam",0]],e:"/users/5 için @PathVariable, /users?sayfa=2 için @RequestParam, gövdedeki JSON için @RequestBody."},
+{t:"order",q:"Bean'in yaşam döngüsü",s:["Constructor çağrılır","Setter ve alan bağımlılıkları verilir","@PostConstruct çalışır","Bean kullanıma hazırdır","Uygulama kapanırken @PreDestroy çalışır"],e:"Constructor içinde @Autowired alanlar henüz null'dır. Başlangıç işlerini @PostConstruct'ta yap."}
+]},
+{ k:"veri", ad:"JPA, SQL, REST ve pattern'ler", boss:"N+1 Necla", laf:"Bir sorgu mu attın? Ben yüz tane daha atarım!", son:"JOIN FETCH... tek vuruşta...", renk:"#1d5a52", soru:[
+{q:"N+1 problemi ne?",a:["1 liste sorgusu + her kayıt için ayrı ilişki sorgusu","Tabloya fazladan bir kolon eklenmesi","Her sayfa isteğinde aynı sorgunun bir kez fazla çalışması","Index sayısının tablo sayısını aşması"],e:"100 sipariş için 101 sorgu. Çözümler: JOIN FETCH, @EntityGraph, batch size, DTO projection. Teşhis: SQL logunu aç."},
+{q:"JPA'de varsayılan fetch tipi?",a:["@OneToMany LAZY, @ManyToOne EAGER","@OneToMany EAGER, @ManyToOne LAZY","Hepsi LAZY","Hepsi EAGER"],e:"\"ToOne\" EAGER, \"ToMany\" LAZY. Pratikte ToOne'ları da LAZY yapmak önerilir."},
+{q:"LazyInitializationException neden olur?",a:["Session kapandıktan sonra lazy ilişkiye erişilirse","Tabloda primary key yoksa","Sorgu çok yavaşsa","Lazy ilişki aynı transaction içinde iki kez okunursa"],e:"İhtiyacın olanı transaction içinde JOIN FETCH ile çek veya DTO'ya çevir. Her yeri EAGER yapmak çözüm değildir."},
+{q:"ACID'deki I ne demek?",a:["Isolation: eşzamanlı transaction'lar birbirini bozmaz","Index: sorgular hızlı çalışır","Integrity: her satır geçerli bir foreign key'e bağlı olur","Idempotency: tekrar aynı sonucu verir"],e:"Atomicity, Consistency, Isolation, Durability. Isolation seviyeleri dirty read, non-repeatable read ve phantom read'e karşı korur."},
+{q:"Optimistic locking JPA'de nasıl yapılır?",a:["@Version alanıyla","@Lock olmadan yapılamaz","synchronized metotla","Tabloyu kilitleyerek"],e:"Güncellerken sürüm değişmişse OptimisticLockException gelir. Çakışma nadirse idealdir, sıksa pessimistic lock (SELECT ... FOR UPDATE)."},
+{q:"Index neyi hızlandırır, neyi yavaşlatır?",a:["Okumayı hızlandırır, yazmayı yavaşlatır","Yazmayı hızlandırır, okumayı yavaşlatır","İkisini de hızlandırır","Sadece diski küçültür"],e:"Her INSERT ve UPDATE index'i de günceller. Sorgunun index kullanıp kullanmadığını EXPLAIN ile gör."},
+{q:"WHERE ile HAVING farkı?",a:["WHERE satırları, HAVING grupları filtreler","HAVING satırları, WHERE grupları filtreler","HAVING sadece JOIN'de kullanılır","Fark yoktur"],e:"`GROUP BY sehir HAVING COUNT(*) > 5`. WHERE gruplamadan önce, HAVING sonra çalışır."},
+{q:"INNER JOIN ile LEFT JOIN farkı?",a:["LEFT, eşleşmeyen sol satırları da null'larla getirir","INNER, eşleşmeyen satırları iki taraftan da getirir","LEFT sadece ilk satırı getirir","INNER daha çok satır getirir"],e:"\"Hiç sipariş vermemiş müşteriler\" = LEFT JOIN + WHERE siparis.id IS NULL. Bu soru canlı kodlamada çok çıkar."},
+{q:"PreparedStatement neden önemli?",a:["Parametreyi ayırır, SQL injection'ı önler","Sorguyu şifreler","Transaction'ı otomatik açar","Veritabanı bağlantısını gereksiz kılar"],e:"String birleştirerek sorgu yazma. JPQL'de de `:ad` gibi parametre kullan."},
+{q:"Yeni kayıt başarıyla oluşturuldu. En uygun HTTP kodu?",a:["201 Created","200 OK","204 No Content","302 Found"],e:"Location başlığıyla yeni kaynağın adresini de ver. 400 hatalı istek, 401 kimlik yok, 403 yetki yok, 404 yok, 409 çakışma."},
+{q:"Hangi HTTP metodu idempotent DEĞİL?",a:["POST","PUT","DELETE","GET"],e:"PUT'u 5 kez atsan sonuç aynıdır, POST 5 kayıt açabilir. Ödemelerde Idempotency-Key bu yüzden var."},
+{q:"Çalışma anında algoritma değiştiriyorsun (kargo hesabı: hızlı, ucuz). Hangi pattern?",a:["Strategy","Singleton","Observer","Adapter"],e:"Spring'de çok doğal: her strateji bir bean, `Map<String, KargoStratejisi>` ile enjekte et ve seç."},
+{t:"bug",q:"Güvenlik ekibi kapıda! Hangi satır?",c:`String ad = request.getParameter("ad");
+String sql = "SELECT * FROM kisi WHERE ad = '" + ad + "'";
+Statement st = con.createStatement();
+ResultSet rs = st.executeQuery(sql);`,n:1,e:"SQL injection. `WHERE ad = ?` yazıp PreparedStatement ile setString kullan."},
+{t:"bug",q:"Sayfa 101 sorgu atıyor (ilişki LAZY). Hangi satır tetikliyor?",c:`List<Siparis> l = repo.findAll();
+for (Siparis s : l) {
+    int adet = s.getUrunler().size();
+    yaz(s.getId(), adet);
+}`,n:2,e:"Her turda ürünler için ayrı sorgu gider. Repo'ya `JOIN FETCH s.urunler` içeren bir sorgu yaz."},
+{t:"sort",q:"Pattern hangi aileden?",b:["Oluşturucu","Yapısal","Davranışsal"],i:[["Singleton",0],["Adapter",1],["Observer",2],["Builder",0],["Decorator",1],["Strategy",2],["Factory Method",0],["Proxy",1],["Template Method",2],["Facade",1]],e:"Java'dan örnek ver: BufferedReader = Decorator, StringBuilder = Builder benzeri, Spring AOP = Proxy, JdbcTemplate = Template."},
+{t:"order",q:"SQL'in mantıksal çalışma sırası",s:["FROM ve JOIN","WHERE","GROUP BY","HAVING","SELECT","ORDER BY","LIMIT"],e:"SELECT'te verdiğin alias'ı WHERE'de kullanamamanın sebebi budur: WHERE daha önce çalışır."}
+]}
+];
+const FINAL = { k:"final", ad:"Son mülakat", boss:"CTO Cengiz", laf:"Demek buraya kadar indin. Kendinden bahset biraz...", son:"İşe alındın. Pazartesi başlıyorsun.", renk:"#7d2c48", soru:[] };
+</script>
+<script>
+/* Tüm karakterler: 200x200 SVG. Işık soldan gelir, gölge sağda. */
+const I = "#2b1230";
+const goz = (x, y, a = 34, r = 13, bak = 0) => [x - a / 2, x + a / 2].map(c =>
+  `<circle cx="${c}" cy="${y}" r="${r}" fill="#fff" stroke="${I}" stroke-width="4"/><circle cx="${c - 4 + bak}" cy="${y + 2}" r="${r * .42}" fill="${I}"/>`).join("");
+const kas = (x, y, a = 34) => `<path d="M${x - a / 2 - 14} ${y - 8}l24 9M${x + a / 2 + 14} ${y - 8}l-24 9" stroke="${I}" stroke-width="7" stroke-linecap="round"/>`;
+const agiz = (x, y, w = 26, h = 14) => `<path d="M${x - w} ${y}q${w} ${h * 2} ${w * 2} 0z" fill="#7a1230" stroke="${I}" stroke-width="4" stroke-linejoin="round"/><path d="M${x - w * .55} ${y + 2}l5 9 5-8zM${x + w * .25} ${y + 2}l5 9 5-8z" fill="#fff"/>`;
+const golge = `<ellipse cx="100" cy="192" rx="70" ry="8" fill="${I}" opacity=".45"/>`;
+const S5 = `stroke="${I}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"`;
+const svg = s => `<svg viewBox="0 0 200 200" fill="none" aria-hidden="true">${golge}${s}</svg>`;
+const kahraman = () => svg(`
+<path d="M78 40q-12-14 0-26M104 40q-12-14 0-26" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".8"/>
+<path d="M74 160v26h-14M116 160v26h16" ${S5} stroke-width="9"/>
+<path d="M144 78q38-4 34 28t-40 28" stroke="${I}" stroke-width="22"/><path d="M144 78q38-4 34 28t-40 28" stroke="#fff1d6" stroke-width="12"/>
+<path d="M38 56h112l-8 96q-2 14-18 14H64q-16 0-18-14z" fill="#fff1d6" ${S5}/>
+<path d="M118 58h30l-8 94q-2 12-18 12h-14q12-50 10-106z" fill="#e8c99a"/>
+<ellipse cx="94" cy="56" rx="56" ry="13" fill="#6b3a22" ${S5}/><path d="M56 54q30-9 60-3" stroke="#a8683f" stroke-width="5" stroke-linecap="round"/>
+<path d="M42 78h105l-2 18H44z" fill="#c4283c"/><path d="M42 88l-26 14 6-22z" fill="#c4283c" ${S5}/>
+<circle cx="82" cy="112" r="6" fill="${I}"/><circle cx="116" cy="112" r="6" fill="${I}"/><path d="M86 128q13 12 26 0" ${S5}/>`);
+const BOSS = {
+temel: () => svg(`<path d="M40 180V92q0-64 60-64t60 64v88l-20-16-20 16-20-16-20 16-20-16z" fill="#f4ecff" ${S5}/><path d="M130 40q28 16 28 54v80l-18-13-14 12q18-70 4-133z" fill="#c9b5e6"/>${goz(96, 88, 44, 17)}${agiz(96, 120, 22)}<text x="96" y="166" font-family="monospace" font-weight="700" font-size="22" text-anchor="middle" fill="${I}">null</text>`),
+oop: () => svg(`<path d="M34 186q0-88 66-88t66 88z" fill="#7b2d8e" ${S5}/><path d="M118 102q46 14 46 82h-30q2-50-16-82z" fill="#55206a"/><path d="M52 60h96v44q0 34-48 34t-48-34z" fill="#f2b98a" ${S5}/><path d="M46 62L40 18l28 20 32-28 32 28 28-20-6 44z" fill="#ffd46b" ${S5}/><circle cx="100" cy="46" r="8" fill="#c4283c"/>${kas(98, 76)}${goz(98, 86, 38, 11)}<path d="M72 108q28-14 56 0-6 34-28 36-22-2-28-36z" fill="#fff" ${S5}/>${agiz(100, 114, 12, 6)}`),
+hata: () => svg(`<path d="M100 8l18 34 32-18-2 38 38 2-20 32 26 26-36 12 6 38-36-10-26 26-24-28-36 10 6-36-36-14 26-26-20-32 38-2-2-38 32 18z" fill="#ff5a3c" ${S5}/><path d="M100 48q46 4 46 52t-46 50q-46-2-46-50t46-52z" fill="#ffc14d"/>${kas(100, 82)}${goz(100, 94, 42, 14)}${agiz(100, 120, 28, 16)}`),
+koleksiyon: () => svg(`<path d="M34 34h132v148H34z" fill="#b87b4b" ${S5}/><path d="M140 36h24v144h-24z" fill="#8c5631"/><path d="M34 34l14-16h130l-12 16z" fill="#dba36b" ${S5}/>${[0,1,2].map(i => `<path d="M46 ${104 + i * 25}h50v19H46zM104 ${104 + i * 25}h50v19h-50z" fill="#ffd9a3" stroke="${I}" stroke-width="4"/><circle cx="71" cy="${114 + i * 25}" r="4" fill="${I}"/><circle cx="129" cy="${114 + i * 25}" r="4" fill="${I}"/>`).join("")}<path d="M96 154l-26 12h-34l10-12z" fill="#fff" stroke="${I}" stroke-width="4"/>${kas(98, 52, 40)}${goz(98, 62, 42, 14)}${agiz(98, 82, 24, 8)}`),
+stream: () => svg(`${[[-1,40],[-1,64],[1,136],[1,160]].map(([d,x],i) => `<path d="M${x} 130q${d * 6} 40 ${d * 24} ${i % 3 ? 48 : 34}" stroke="${I}" stroke-width="24" stroke-linecap="round"/><path d="M${x} 130q${d * 6} 40 ${d * 24} ${i % 3 ? 48 : 34}" stroke="#ff7fae" stroke-width="15" stroke-linecap="round"/>`).join("")}<path d="M84 130v52M116 130v52" stroke="${I}" stroke-width="24" stroke-linecap="round"/><path d="M84 130v52M116 130v52" stroke="#ff7fae" stroke-width="15" stroke-linecap="round"/><path d="M32 96q0-74 68-74t68 74q0 52-68 52T32 96z" fill="#ff7fae" ${S5}/><path d="M128 30q38 16 38 66 0 44-44 49 34-46 6-115z" fill="#d9558c"/><text x="100" y="62" font-family="serif" font-weight="700" font-size="40" text-anchor="middle" fill="#fff1d6">λ</text>${goz(98, 88, 48, 17)}${agiz(98, 116, 20)}`),
+jvm: () => svg(`<path d="M44 66h112l-12 120H56z" fill="#6f9b8f" ${S5}/><path d="M124 68h30l-12 116h-24z" fill="#4c7267"/><path d="M34 46h132v22H34z" fill="#97c2b3" ${S5}/><path d="M84 46V32h32v14" ${S5}/><path d="M60 46q2-26 18-30M128 46q0-20 20-26" stroke="#ffd46b" stroke-width="9" stroke-linecap="round"/>${kas(98, 92, 40)}${goz(98, 102, 42, 14)}${agiz(98, 130, 30, 16)}<text x="98" y="176" font-family="monospace" font-weight="700" font-size="18" text-anchor="middle" fill="#fff1d6">GC</text>`),
+thread: () => svg(`<path d="M40 186v-46q0-30 60-30t60 30v46z" fill="#5fa8d3" ${S5}/><path d="M100 112q58 0 58 30v42h-58z" fill="#e8775e"/><circle cx="58" cy="72" r="44" fill="#7cc4ec" ${S5}/><circle cx="142" cy="72" r="44" fill="#ff917a" ${S5}/>${goz(60, 66, 28, 10, 6)}${goz(140, 66, 28, 10, -1)}<path d="M44 92q16-10 30 0M126 92q16-10 30 0" ${S5}/><path d="M78 146v-12q0-20 22-20t22 20v12" stroke="${I}" stroke-width="9"/><path d="M68 144h64v38H68z" fill="#ffd46b" ${S5}/><circle cx="100" cy="160" r="6" fill="${I}"/><path d="M100 160v12" stroke="${I}" stroke-width="6"/>`),
+modern: () => svg(`<path d="M80 164v22H62M120 164v22h18" ${S5} stroke-width="9"/><circle cx="100" cy="94" r="80" fill="#33213d" ${S5}/><circle cx="100" cy="94" r="66" stroke="#5d4769" stroke-width="3"/><circle cx="100" cy="94" r="56" stroke="#5d4769" stroke-width="3"/><path d="M58 30q-34 22-34 64" stroke="#8f77a0" stroke-width="7" stroke-linecap="round"/><circle cx="100" cy="94" r="46" fill="#ff9a62" ${S5}/><path d="M50 78h100v8q-4 22-26 22-18 0-22-16h-4q-4 16-22 16-22 0-26-22z" fill="${I}"/><path d="M62 86h18M112 86h18" stroke="#fff" stroke-width="5" stroke-linecap="round"/>${agiz(100, 116, 16, 8)}`),
+spring: () => svg(`<path d="M100 184V110" stroke="${I}" stroke-width="18"/><path d="M100 184V110" stroke="#3f9c4c" stroke-width="9"/><path d="M96 160Q52 160 40 128q44-6 56 32zM104 168q44 0 56-32-44-6-56 32z" fill="#5fbf5f" ${S5}/>${[0,1,2,3,4,5,6,7].map(i => `<ellipse cx="100" cy="30" rx="19" ry="27" fill="${i % 2 ? "#ffd46b" : "#ffe9a8"}" ${S5} transform="rotate(${i * 45} 100 78)"/>`).join("")}<circle cx="100" cy="78" r="38" fill="#a35a2c" ${S5}/>${kas(100, 62, 30)}${goz(100, 72, 32, 11)}${agiz(100, 90, 17, 10)}`),
+veri: () => svg(`<path d="M38 44v124q0 20 62 20t62-20V44z" fill="#4fb3a5" ${S5}/><path d="M124 60q36-4 36-14v120q0 14-36 18z" fill="#2f8478"/><ellipse cx="100" cy="44" rx="62" ry="22" fill="#a6e6d8" ${S5}/><path d="M38 88q0 20 62 20t62-20M38 140q0 20 62 20t62-20" ${S5}/>${kas(98, 76, 40)}${goz(98, 86, 44, 15)}${agiz(98, 120, 26, 12)}<text x="98" y="52" font-family="monospace" font-weight="700" font-size="22" text-anchor="middle" fill="${I}">N+1</text>`),
+final: () => svg(`<path d="M44 60Q20 40 18 8q34 8 46 34M156 60q24-20 26-52-34 8-46 34" fill="#ffd46b" ${S5}/><path d="M24 188q0-62 76-62t76 62z" fill="#232c4d" ${S5}/><path d="M78 128l22 34 22-34z" fill="#fff"/><path d="M94 138h12l6 34-12 14-12-14z" fill="#c4283c" stroke="${I}" stroke-width="3"/><path d="M48 76q0-46 52-46t52 46q0 62-52 66-52-4-52-66z" fill="#c4384a" ${S5}/><path d="M126 38q24 12 24 40 0 48-34 58 22-48 10-98z" fill="#8f2236"/>${kas(100, 68, 42)}${goz(100, 80, 44, 14)}${agiz(100, 110, 32, 14)}<path d="M50 80h14M136 80h14" stroke="${I}" stroke-width="4"/>`)
+};
+const fincan = `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M23 12q7 0 6 6t-8 5" stroke="#2b1230" stroke-width="3" fill="none"/><path d="M4 9h20l-2 16q0 3-4 3h-8q-4 0-4-3z" fill="#fff1d6" stroke="#2b1230" stroke-width="2.5"/><path d="M5 10h18l-.6 5H5.700z" fill="#c4283c"/></svg>`;
+const yildizlar = n => `<span class="yildiz" role="img" aria-label="${n} yıldız">${[0,1,2].map(i => `<svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.400 4.700L18.300 22 12 17.800 5.700 22l1.700-7.700L2 9.600 9 9z" fill="${i < n ? "#ffd46b" : "#0005"}" stroke="#2b1230" stroke-width="1.500" stroke-linejoin="round"/></svg>`).join("")}</span>`;
+const manzara = `<svg class="manzara" viewBox="0 0 1200 560" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+<circle cx="640" cy="300" r="150" fill="#ffe39a"/>
+<path d="M0 400q160-110 330-40t330-50 540 60v190H0z" fill="#e8705a"/><path d="M0 460q240-80 500-20t700-60v180H0z" fill="#b94a5e"/>
+<g stroke="${I}" stroke-width="6" stroke-linejoin="round"><path d="M770 230h330v270H770z" fill="#fff1d6"/><path d="M1010 233h87v264h-87z" fill="#e8c99a" stroke="none"/>
+<path d="M750 230l40-70h290l40 70z" fill="#7b2d4e"/><path d="M800 320h130v100H800z" fill="#ffd46b"/><path d="M865 320v100M800 370h130" /><path d="M975 330h85v170h-85z" fill="#0e7c74"/>
+${[0,1,2,3,4,5,6].map(i => `<path d="M${765 + i * 48.500} 230h48.500v44q-24 22-48.500 0z" fill="${i % 2 ? "#fff1d6" : "#c4283c"}"/>`).join("")}
+<path d="M850 90h130v76H850z" fill="#6b3a22"/></g><circle cx="1047" cy="418" r="6" fill="#ffd46b"/>
+<text x="915" y="142" font-family="'Baloo 2',sans-serif" font-weight="800" font-size="36" text-anchor="middle" fill="#fff1d6">KAHVE</text>
+<path d="M0 498h1200v62H0z" fill="${I}"/><path d="M0 498h1200" stroke="#6b3a5c" stroke-width="8"/>
+<g transform="translate(560 318) scale(.98)">${kahraman()}</g></svg>`.replace('<g transform="translate(560 318) scale(.98)"><svg viewBox="0 0 200 200"', '<g transform="translate(560 318) scale(.98)"><svg width="200" height="200" viewBox="0 0 200 200"');
+</script>
+<script>
+{
+const $ = (s, k = document) => k.querySelector(s);
+const kac = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const metin = s => kac(s).replace(/`([^`]+)`/g, "<code>$1</code>");
+const kar = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const RENK = /(\/\/.*)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|\b(abstract|boolean|catch|char|class|else|extends|final|finally|for|if|implements|instanceof|int|interface|new|null|private|public|record|return|static|synchronized|this|throw|throws|try|var|void|double|long)\b/g;
+const boya = l => { let s = "", p = 0; for (const m of l.matchAll(RENK)) { s += kac(l.slice(p, m.index)) + (m[1] ? `<s>${kac(m[0])}</s>` : m[2] ? `<q>${kac(m[0])}</q>` : `<em>${m[0]}</em>`); p = m.index + m[0].length; } return s + kac(l.slice(p)) || " "; };
+const kod = c => c ? `<pre>${c.split("\n").map(l => `<span class="s">${boya(l)}</span>`).join("")}</pre>` : "";
+const azHareket = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- kayıt ---------- */
+const HEPSI = {}; for (const o of ODALAR) o.soru.forEach((s, i) => { s.id = o.k + i; s.oda = o; HEPSI[s.id] = s; });
+const KAT = [...ODALAR, FINAL], ANAHTAR = "java-zindani-v1";
+let K = { xp: 0, para: 60, yildiz: {}, kart: {}, zombi: {}, rekor: 0, sakin: false, sessiz: false, acik: false };
+try { K = { ...K, ...JSON.parse(localStorage.getItem(ANAHTAR) || "{}") }; } catch {}
+const kaydet = () => { try { localStorage.setItem(ANAHTAR, JSON.stringify(K)); } catch {} };
+const UNVAN = [[0, "Stajyer"], [250, "Junior"], [800, "Mid-level"], [1800, "Senior"], [3200, "Tech lead"], [5000, "Architect"]];
+const unvan = () => { let i = UNVAN.length - 1; while (K.xp < UNVAN[i][0]) i--; const a = UNVAN[i][0], b = UNVAN[i + 1]?.[0]; return { ad: UNVAN[i][1], y: b ? (K.xp - a) / (b - a) * 100 : 100, kalan: b ? `${b - K.xp} XP sonra ${UNVAN[i + 1][1]}` : "Zirvedesin" }; };
+const acikMi = i => K.acik || i === 0 || KAT[i - 1].k in K.yildiz;
+const siradaki = () => { const i = KAT.findIndex(o => !(o.k in K.yildiz)); return i < 0 ? KAT.length - 1 : i; };
+
+/* ---------- ses ---------- */
+let ac;
+const bip = (...n) => { if (K.sessiz) return; try { ac ??= new AudioContext(); ac.resume(); n.forEach(([f, t = 0, d = .12, tip = "square"]) => { const o = ac.createOscillator(), g = ac.createGain(), z = ac.currentTime + t; o.type = tip; o.frequency.value = f; g.gain.setValueAtTime(.06, z); g.gain.exponentialRampToValueAtTime(.001, z + d); o.connect(g).connect(ac.destination); o.start(z); o.stop(z + d); }); } catch {} };
+const SES = { dogru: k => bip([440 + k * 40], [660 + k * 40, .09]), yanlis: () => bip([160, 0, .2, "sawtooth"], [110, .14, .3, "sawtooth"]), tik: () => bip([520, 0, .05]), zafer: () => bip([523], [659, .13], [784, .26], [1046, .39, .4]), olum: () => bip([330, 0, .2], [262, .2, .2], [196, .4, .5]) };
+
+/* ---------- ana ekran ---------- */
+function ev() {
+  $("#savas").hidden = true; $("#ev").hidden = false; document.body.style.overflow = "";
+  const u = unvan(), s = siradaki(), kart = Object.keys(K.kart).length, top = Object.keys(HEPSI).length, z = Object.keys(K.zombi).length;
+  $("#ev").innerHTML = `<header class="yer">${manzara}
+  <div class="ust"><b>${u.ad}</b><div class="xp" title="${u.kalan}"><i style="width:${u.y}%"></i></div><span><strong>${K.para}</strong> çekirdek</span>
+  <div class="sag"><button data-is="deste">Deste ${kart}/${top}</button><button data-is="ayar">Ayarlar</button></div></div>
+  <div class="baslik"><h1>Java Zindanı</h1><p>Kahvecinin altında 11 oda var. Her odada mülakat sorusu soran bir boss bekliyor.</p>
+  <div class="dizi"><button class="ana" data-kat="${s}">${K.xp ? `Devam et: ${KAT[s].boss}` : "Zindana in"}</button>
+  ${z ? `<button data-is="zombi">Zombi avı (${z})</button>` : ""}</div></div></header>
+  ${KAT.map((o, i) => { const a = acikMi(i), n = o.soru.filter(q => K.kart[q.id]).length, b = o.k in K.yildiz;
+    return `<section class="oda ${a ? "" : "kilit"}" style="--r:${o.renk}"><div class="kuyu">${i === s ? `<div class="asansor">${kahraman()}</div>` : `<span class="sayi">${i + 1}</span>`}</div>
+    <div class="yazi"><h2>${o.ad}</h2><p>${o.boss}: "${b ? o.son : o.laf}"</p><div class="bilgi">${yildizlar(K.yildiz[o.k] || 0)}<span>${o.soru.length ? `${n}/${o.soru.length} kart` : "Bütün odalardan karışık"}</span></div>
+    <button data-kat="${i}" ${a ? "" : "disabled"}>${a ? (b ? "Tekrar dövüş" : "Dövüş") : "Önce üstteki boss'u yen"}</button></div><div class="boss">${BOSS[o.k]()}</div></section>`; }).join("")}
+  <footer class="dip"><p><strong>Sonsuz mülakat:</strong> 3 can, bütün konular karışık, süre gittikçe kısalır. Rekorun: ${K.rekor}.</p><button class="ana" data-is="sonsuz">Sonsuz modu başlat</button></footer>`;
+}
+
+/* ---------- savaş ---------- */
+let B = null;
+const siraKur = o => {
+  const t = q => K.zombi[q.id] ? 0 : K.kart[q.id] ? 2 : 1;
+  const l = kar(o.soru).sort((a, b) => t(a) - t(b)), ozel = l.filter(q => q.t === "sort" || q.t === "order"), d = l.filter(q => !ozel.includes(q));
+  d.splice(2, 0, ozel.find(q => q.t === "sort")); d.splice(5, 0, ozel.find(q => q.t === "order"));
+  d.splice(4, 0, ...kar(Object.keys(K.zombi)).map(id => HEPSI[id]).filter(q => q && q.oda !== o).slice(0, 2));
+  return d;
+};
+const karisik = () => { const h = kar(Object.values(HEPSI)); return h.sort((a, b) => !!K.zombi[b.id] - !!K.zombi[a.id]); };
+function basla(mod, i = 0) {
+  const o = mod === "kat" ? KAT[i] : mod === "zombi" ? { ...ODALAR[0], renk: "#3f6b45", laf: "Yanlış bildiklerin... mezardan döndü!", son: "Bu sefer... gerçekten öldük.", boss: "Zombi sürüsü" } : { ...KAT[10], laf: "Bakalım kaç soru dayanacaksın.", boss: "CTO Cengiz" };
+  const sira = mod === "zombi" ? kar(Object.keys(K.zombi)).map(id => HEPSI[id]).filter(Boolean) : mod === "sonsuz" ? kar(Object.values(HEPSI)) : o.k === "final" ? karisik() : siraKur(o);
+  const hp = mod === "zombi" ? sira.length * 10 : o.k === "final" ? 260 : 150;
+  B = { mod, o, i, sira, hp, max: hp, can: mod === "zombi" ? 5 : 3, kombo: 0, enKombo: 0, skor: 0, kayip: 0, hata: [], t0: K.xp };
+  $("#ev").hidden = true; document.body.style.overflow = "hidden";
+  const e = $("#savas"); e.hidden = false; e.style.setProperty("--r", o.renk);
+  e.innerHTML = `<div class="sahne"><div class="kemer"></div><div class="zemin"></div><div class="gost"><button data-is="kac">Kaç</button><div class="canlar"></div><div class="hp"></div></div>
+  <div class="kombo"></div><div class="ben">${kahraman()}</div><div class="laf">${o.laf}</div><div class="o canli">${BOSS[o.k]()}</div></div><div class="sure"><i></i></div><div class="panel"><div id="alan"></div></div>`;
+  durum(); sonraki();
+}
+function durum() {
+  $(".canlar").innerHTML = Array.from({ length: Math.max(3, B.can, B.mod === "zombi" ? 5 : 3) }, (_, i) => `<span class="${i < B.can ? "" : "bos"}">${fincan}</span>`).join("");
+  $(".canlar").setAttribute("role", "img"); $(".canlar").setAttribute("aria-label", `${B.can} can`);
+  $(".hp").innerHTML = B.mod === "sonsuz" ? `Skor ${B.skor}` : `${B.o.boss}<div><i style="width:${Math.max(0, B.hp) / B.max * 100}%"></i></div>`;
+  $(".kombo").textContent = B.kombo > 1 ? `Kombo x${B.kombo}` : "";
+}
+const laf = s => { $(".laf").textContent = s; };
+const oynat = (el, k, o) => { if (!azHareket) el?.animate(k, o); };
+function vur(d) {
+  oynat($(".ben"), [{ transform: "none" }, { transform: "translateX(60px) rotate(12deg)" }, { transform: "none" }], 320);
+  oynat($(".o"), [{ transform: "none" }, { transform: "translateX(26px) rotate(9deg)", filter: "brightness(1.8)" }, { transform: "translateX(-8px)" }, { transform: "none" }], { duration: 420, delay: 140 });
+  ucan(`-${d}`, "right:16%;bottom:52%");
+}
+function yara() {
+  oynat($(".o"), [{ transform: "none" }, { transform: "translateX(-80px) scale(1.12)" }, { transform: "none" }], 380);
+  oynat($(".sahne"), [0, -9, 8, -5, 0].map(x => ({ transform: `translateX(${x}px)` })), { duration: 340, delay: 120 });
+  ucan("-1 can", "left:9%;bottom:52%");
+}
+function ucan(s, st) { const x = document.createElement("div"); x.className = "ucan"; x.style.cssText = st; x.textContent = s; $(".sahne").append(x); oynat(x, [{ transform: "none", opacity: 1 }, { transform: "translateY(-46px)", opacity: 0 }], { duration: 950, fill: "forwards" }); setTimeout(() => x.remove(), 950); }
+
+let saat = 0;
+const dur = () => { cancelAnimationFrame(saat); saat = 0; };
+function sureBaslat(sn) {
+  dur(); const i = $(".sure i"); i.className = ""; i.style.transform = "scaleX(1)"; if (K.sakin) return;
+  const b = B; let kalan = sn * 1000, once = performance.now();
+  const f = t => { if (B !== b || b.bitti) return; if (!b.don && !document.hidden) kalan -= Math.max(0, Math.min(t - once, 250)); once = t; const o = Math.max(0, kalan / sn / 1000);
+    i.style.transform = `scaleX(${o})`; i.classList.toggle("az", o < .25); if (kalan <= 0) return bitir(false, "Süre doldu!"); saat = requestAnimationFrame(f); };
+  saat = requestAnimationFrame(f);
+}
+const TUR = { bug: "Hata avı: suçlu satıra dokun", sort: "Yağmur: düşeni doğru kovaya at", order: "Sıraya diz: ilk adımdan başla" };
+function sonraki() {
+  if (!B.sira.length) { if (B.mod === "zombi") return zafer(); B.sira = B.o.soru.length ? siraKur(B.o) : kar(Object.values(HEPSI)); }
+  const q = B.q = B.sira.shift(); B.bitti = false; B.don = false;
+  const hiz = B.mod === "sonsuz" ? Math.max(.5, 1 - B.skor * .02) : 1;
+  const alan = $("#alan"); $(".panel").scrollTop = 0;
+  alan.innerHTML = `<p class="tur">${K.zombi[q.id] ? "Zombi soru, geri döndü! " : ""}${TUR[q.t] || (q.oda !== B.o ? q.oda.ad : "")}</p><h2 class="soru" tabindex="-1">${metin(q.q)}</h2><div id="oyun"></div><div class="guc">
+  <button data-guc="kahve" title="Bir can kazandırır">Kahve iç, +1 can (60)</button>${q.t ? "" : `<button data-guc="yari" title="İki yanlış şıkkı siler">Yarıla (30)</button>`}${K.sakin || q.t === "sort" || q.t === "order" ? "" : `<button data-guc="don" title="Bu soruda süreyi durdurur">Süreyi dondur (20)</button>`}<span>Çekirdek: <strong id="para"></strong></span></div><div id="cevap" aria-live="polite"></div>`;
+  gucler(); $(".soru").focus({ preventScroll: true });
+  const y = $("#oyun");
+  if (!q.t) { const s = kar(q.a); y.innerHTML = kod(q.c) + `<div class="siklar">${s.map((x, i) => `<button data-sik="${q.a.indexOf(x)}"><b>${i + 1}</b><span>${metin(x)}</span></button>`).join("")}</div>`; sureBaslat((q.c ? 50 : 32) * hiz); }
+  else if (q.t === "bug") { y.innerHTML = `<pre>${q.c.split("\n").map((l, i) => `<button class="s" data-satir="${i}">${boya(l)}</button>`).join("")}</pre>`; sureBaslat(55 * hiz); }
+  else { dur(); $(".sure i").style.transform = "scaleX(1)"; $(".sure i").className = ""; q.t === "sort" ? yagmur(q, y, hiz) : sirala(q, y); }
+}
+function gucler() { $("#para").textContent = K.para; for (const [g, f] of [["kahve", 60], ["yari", 30], ["don", 20]]) { const b = $(`[data-guc=${g}]`); if (b) b.disabled = B.bitti || b.dataset.ok || K.para < f || (g === "kahve" && B.can >= (B.mod === "zombi" ? 5 : 3)); } }
+function guc(g) {
+  if (B.bitti) return; K.para -= { kahve: 60, yari: 30, don: 20 }[g]; SES.tik();
+  if (g === "kahve") { B.can++; durum(); }
+  if (g === "don") { B.don = true; $("[data-guc=don]").dataset.ok = 1; }
+  if (g === "yari") { kar(document.querySelectorAll('[data-sik]:not([data-sik="0"])')).slice(0, 2).forEach(b => { b.classList.add("yok"); b.disabled = true; }); $("[data-guc=yari]").dataset.ok = 1; }
+  kaydet(); gucler();
+}
+function yagmur(q, y, hiz) {
+  const b = B, l = kar(q.i); let n = 0, dogru = 0, yanlis = 0, kilit = false, raf = 0;
+  y.innerHTML = `<div class="yagmur"><div class="damla"></div></div><div class="kovalar">${q.b.map((k, i) => `<button data-kova="${i}">${i + 1}. ${k}</button>`).join("")}</div>`;
+  const d = $(".damla", y), alan = $(".yagmur", y), sabit = K.sakin || azHareket;
+  const yeni = () => { if (B !== b) return; if (n >= l.length) return bitir(yanlis <= 2, `${dogru}/${l.length} doğru kovada`, dogru * 2);
+    kilit = false; d.className = "damla"; d.textContent = l[n][0]; y.querySelectorAll("button").forEach(x => x.classList.remove("dogru"));
+    const sn = Math.max(4, 7.5 - n * .3) * hiz * 1000; let g = 0, o = performance.now(); d.style.top = "8px"; cancelAnimationFrame(raf); if (sabit) return;
+    const f = t => { if (B !== b || kilit) return; if (!document.hidden) g += Math.max(0, Math.min(t - o, 250)); o = t; const p = g / sn; d.style.top = 8 + p * (alan.clientHeight - d.offsetHeight - 8) + "px"; if (p >= 1) return at(-1); raf = requestAnimationFrame(f); };
+    raf = requestAnimationFrame(f); };
+  const at = k => { if (kilit || B !== b) return; kilit = true; const ok = k === l[n][1]; ok ? (dogru++, SES.dogru(dogru)) : (yanlis++, SES.yanlis());
+    d.classList.add(ok ? "dogru" : "yanlis"); if (!ok) d.textContent += ` → ${q.b[l[n][1]]}`; $(`[data-kova="${l[n][1]}"]`, y).classList.add("dogru"); n++; setTimeout(yeni, ok ? 320 : 1300); };
+  B.at = at; yeni();
+}
+function sirala(q, y) {
+  let n = 0, yanlis = 0, karma; const b = B; do karma = kar(q.s); while (karma.every((s, i) => s === q.s[i]));
+  y.innerHTML = `<div class="adimlar">${karma.map(s => `<button class="adim" data-adim="${q.s.indexOf(s)}"><b></b><span>${metin(s)}</span></button>`).join("")}</div>`;
+  B.adim = e => { if (b.bitti) return; if (+e.dataset.adim === n) { e.classList.add("dogru"); e.disabled = true; $("b", e).textContent = ++n; SES.dogru(n); if (n === q.s.length) bitir(yanlis <= 2, yanlis ? `${yanlis} yanlış dokunuş` : "Kusursuz sıra", 18 - yanlis * 3); }
+    else { yanlis++; SES.yanlis(); e.classList.add("yanlis"); setTimeout(() => e.classList.remove("yanlis"), 450); if (yanlis > 2) bitir(false, "Üç yanlış dokunuş"); } };
+}
+const OV = ["Tam isabet!", "Boss sendeledi!", "Bunu mülakatta da böyle söyle!", "Temiz vuruş!", "Kahve gibi sert!"], YUH = ["Ah, bu acıttı!", "Boss sana güldü!", "Tuzağa düştün!"];
+function bitir(ok, not = "", hasar) {
+  if (B.bitti) return; B.bitti = true; dur(); const q = B.q, y = $("#oyun");
+  y.querySelectorAll("button").forEach(b => b.disabled = true);
+  if (!q.t) $('[data-sik="0"]').classList.add("dogru");
+  if (q.t === "bug") $(`[data-satir="${q.n}"]`).classList.add("dogru");
+  if (q.t === "order" && !ok) q.s.forEach((s, i) => { const e = $(`[data-adim="${i}"]`); $("b", e).textContent = i + 1; $(".adimlar").append(e); });
+  let ek = "";
+  if (ok) {
+    B.kombo++; B.enKombo = Math.max(B.enKombo, B.kombo); B.skor++;
+    const d = B.mod === "zombi" ? 10 : Math.round((hasar ?? (q.t === "bug" ? 16 : 11)) + Math.min(B.kombo - 1, 5) * 1.5), p = 8 + Math.min(B.kombo, 6) * 2;
+    B.hp -= d; K.para += p; K.xp += 10 + B.kombo; ek = `+${p} çekirdek`;
+    if (K.zombi[q.id]) { delete K.zombi[q.id]; ek += ", zombi öldü"; }
+    if (!K.kart[q.id]) { K.kart[q.id] = 1; ek += ", yeni kart destede"; }
+    vur(d); SES.dogru(B.kombo); if (B.kombo % 3 === 0) laf("Dur, yavaş! Kim öğretti sana bunları?");
+  } else {
+    B.kombo = 0; B.can--; B.kayip++; K.zombi[q.id] = 1; if (!B.hata.includes(q)) B.hata.push(q); if (B.mod !== "sonsuz") B.sira.splice(3, 0, q); if (B.mod === "zombi" && B.sira.indexOf(q) < 0) B.sira.push(q);
+    yara(); SES.yanlis(); laf(kar(["Sizi arayacağız... ya da aramayacağız.", "CV'nde Java yazıyordu, değil mi?", "Bu soruyu yine soracağım!"])[0]);
+  }
+  kaydet(); durum(); gucler();
+  $("#cevap").innerHTML = `<div class="sonuc ${ok ? "" : "kotu"}"><div><h3>${kar(ok ? OV : YUH)[0]}</h3><p>${not ? `<strong>${kac(not)}.</strong> ` : ""}${metin(q.e)}</p>${ek ? `<p><strong>${ek}</strong></p>` : ""}</div><button class="ana" data-is="devam">Devam</button></div>`;
+  const dv = $("[data-is=devam]"); $(".guc").hidden = true; dv.focus({ preventScroll: true }); $(".panel").scrollTop = 1e5;
+}
+function devam() { if (!B?.bitti || B.kapandi) return; if (B.can <= 0) return yenilgi(); if (B.mod !== "sonsuz" && B.hp <= 0) return zafer(); sonraki(); }
+const hataListe = () => B.hata.length ? `<h3>Seni vuran sorular</h3><ul class="hatalar">${B.hata.map(q => `<li><strong>${metin(q.q)}</strong>${q.a ? `<br>Doğrusu: ${metin(q.a[0])}` : ""}<br>${metin(q.e)}</li>`).join("")}</ul>` : "";
+function zafer() {
+  B.kapandi = true; dur(); SES.zafer(); laf(B.o.son); const e = $(".o"); e.classList.remove("canli"); e.style.cssText = "transform:rotate(82deg) translateX(12%);opacity:.75;transition:transform .7s";
+  const y = B.kayip === 0 ? 3 : B.kayip === 1 ? 2 : 1, oda = B.mod === "kat"; let bonus = 0;
+  if (oda) { bonus = y * 20; K.para += bonus; K.xp += 50; K.yildiz[B.o.k] = Math.max(y, K.yildiz[B.o.k] || 0); kaydet(); }
+  const s = B.i + 1 < KAT.length, kalan = B.o.soru?.filter(q => !K.kart[q.id]).length;
+  $("#alan").innerHTML = `<div class="son"><h2>${B.o.k === "final" && oda ? "İşe alındın!" : `${B.o.boss} yenildi!`}</h2>${oda ? yildizlar(y) : ""}<p>+${K.xp - B.t0} XP, en uzun kombo ${B.enKombo}${bonus ? `, +${bonus} çekirdek` : ""}. ${oda && kalan ? `Bu odada toplanmamış ${kalan} kart kaldı.` : ""}</p>
+  <div class="dizi">${oda && s ? `<button class="ana" data-kat="${B.i + 1}">Aşağı in: ${KAT[B.i + 1].boss}</button>` : ""}${oda ? `<button data-kat="${B.i}">Tekrar dövüş</button>` : ""}<button data-is="ev">Haritaya dön</button></div>${hataListe()}</div>`;
+  $(".son button").focus({ preventScroll: true }); $(".panel").scrollTop = 0;
+}
+function yenilgi() {
+  B.kapandi = true; dur(); SES.olum(); const sz = B.mod === "sonsuz", yeni = sz && B.skor > K.rekor; if (yeni) { K.rekor = B.skor; kaydet(); }
+  laf("Kahven soğudu."); $(".ben").style.cssText = "transform:rotate(-85deg);transition:transform .6s";
+  $("#alan").innerHTML = `<div class="son"><h2>${sz ? `${B.skor} soru dayandın` : "Kahven döküldü"}</h2><p>${sz ? (yeni ? "Yeni rekor!" : `Rekorun: ${K.rekor}.`) : `${B.o.boss} %${Math.max(1, Math.round(B.hp / B.max * 100))} canla kurtuldu.`} Yanlışların zombi oldu, aynı sorular geri gelecek. Topladığın kartlar ve XP sende kaldı.</p>
+  <div class="dizi"><button class="ana" data-is="${sz ? "sonsuz" : B.mod === "zombi" ? "zombi" : ""}" ${B.mod === "kat" ? `data-kat="${B.i}"` : ""}>Rövanş</button><button data-is="ev">Haritaya dön</button></div>${hataListe()}</div>`;
+  $(".son button").focus({ preventScroll: true }); $(".panel").scrollTop = 0;
+}
+
+/* ---------- pencereler ---------- */
+const P = $("#pencere");
+const pencere = (b, h) => { P.innerHTML = `<div class="dbas"><h2>${b}</h2><button data-is="kapat">Kapat</button></div><div class="dic">${h}</div>`; if (!P.open) P.showModal(); P.scrollTop = 0; };
+const deste = () => pencere("Kart desten", `<p>Doğru bildiğin her soru karta dönüşür. Mülakattan önce soruyu oku, sesli cevapla, sonra kartı aç.</p>` + ODALAR.map(o => { const v = o.soru.filter(q => K.kart[q.id]), n = o.soru.length - v.length;
+  return `<h3>${o.ad} (${v.length}/${o.soru.length})</h3>${v.map(q => `<details><summary>${metin(q.q)}</summary>${kod(q.c)}<p>${q.a ? `<strong>${metin(q.a[0])}.</strong> ` : ""}${q.s ? q.s.map((s, i) => `${i + 1}. ${metin(s)}`).join("<br>") + "<br>" : ""}${q.i ? q.b.map((k, j) => `<strong>${kac(k)}:</strong> ${q.i.filter(x => x[1] === j).map(x => kac(x[0])).join(", ")}`).join("<br>") + "<br>" : ""}${metin(q.e)}</p></details>`).join("")}${n ? `<p class="kapali">${n} kart hâlâ ${o.boss} tarafından saklanıyor.</p>` : ""}`; }).join(""));
+const ayar = () => pencere("Ayarlar", `${[["sakin", "Sakin mod: süre ve düşme yok"], ["sessiz", "Sesi kapat"], ["acik", "Bütün odaları aç (mülakatım yakın)"]].map(([k, t]) => `<label><input type="checkbox" id="a-${k}" data-ayar="${k}" ${K[k] ? "checked" : ""}>${t}</label>`).join("")}
+<p>Klavye: 1-4 ile cevapla, Enter ile devam et. İlerlemen bu tarayıcıda saklanır.</p><div><button data-is="sil">İlerlemeyi sıfırla</button></div>`);
+const ISLER = { deste, ayar, devam, ev: () => { B = null; dur(); ev(); }, kac: () => { B = null; dur(); ev(); }, kapat: () => P.close(), sonsuz: () => basla("sonsuz"), zombi: () => Object.keys(K.zombi).length ? basla("zombi") : ev(),
+  sil: () => pencere("Emin misin?", `<p>Kartların, yıldızların ve XP'n silinecek. Geri alınamaz.</p><div class="dizi"><button data-is="silevet">Evet, sıfırla</button><button data-is="ayar">Vazgeç</button></div>`),
+  silevet: () => { K = { ...K, xp: 0, para: 60, yildiz: {}, kart: {}, zombi: {}, rekor: 0 }; kaydet(); P.close(); ev(); } };
+addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b || b.disabled) return; const d = b.dataset;
+  if (d.kat) basla("kat", +d.kat); else if (d.is) ISLER[d.is](); else if (d.guc) guc(d.guc);
+  else if (d.sik) { const ok = d.sik === "0"; if (!ok) b.classList.add("yanlis"); bitir(ok); }
+  else if (d.satir) { const ok = +d.satir === B.q.n; if (!ok) b.classList.add("yanlis"); bitir(ok); }
+  else if (d.kova) B.at(+d.kova); else if (d.adim) B.adim(b);
+});
+addEventListener("change", e => { const k = e.target.dataset.ayar; if (k) { K[k] = e.target.checked; kaydet(); if (!B) ev(); } });
+addEventListener("keydown", e => { if (!B || P.open || !/^[1-7]$/.test(e.key) || e.ctrlKey || e.metaKey || e.altKey) return; const l = document.querySelectorAll("#oyun [data-sik],#oyun [data-kova],#oyun [data-adim]"), b = l[e.key - 1]; if (b && !b.disabled) b.click(); });
+ev();
+}
+</script>
+</body></html>
